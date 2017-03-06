@@ -4,14 +4,15 @@ The wiki section of this repository provides details on the libraries that are p
 
 All the libraries included are used within our primary kdb+ application which supports [BuaBook](www.buabook.com). If you have any issues, please raise a GitHub issue and we will investigate.
 
-## Feature Summary
+## Library Summary
 
-A non-exclusive list of features includes:
+The libraries included are:
 
 * [require.q](https://github.com/BuaBook/kdb-common/wiki/require.q): A dynamic code loading library
 * [log.q](https://github.com/BuaBook/kdb-common/wiki/log.q): Simple console logger, with color and log level configuration
 * `mail.q`: Sending e-mail via `mailx`
 * [csv.q](https://github.com/BuaBook/kdb-common/wiki/csv.q): CSV file reader and writer
+* [ns.q](https://github.com/BuaBook/kdb-common/wiki/ns.q): Namespace and Meta Functionality
 
 ## Require Library Recommended
 
