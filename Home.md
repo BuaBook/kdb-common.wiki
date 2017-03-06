@@ -12,7 +12,7 @@ The libraries included are:
 * [log.q](https://github.com/BuaBook/kdb-common/wiki/log.q): Simple console logger, with color and log level configuration
 * `mail.q`: Sending e-mail via `mailx`
 * [csv.q](https://github.com/BuaBook/kdb-common/wiki/csv.q): CSV file reader and writer
-* [ns.q](https://github.com/BuaBook/kdb-common/wiki/ns.q): Namespace and Meta Functionality
+* [ns.q](https://github.com/BuaBook/kdb-common/wiki/ns.q): Namespace and meta functionality
 
 ## Require Library Recommended
 
