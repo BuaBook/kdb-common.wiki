@@ -11,7 +11,7 @@ A non-exclusive list of features includes:
 * [require.q](https://github.com/BuaBook/kdb-common/wiki/require.q): A dynamic code loading library
 * [log.q](https://github.com/BuaBook/kdb-common/wiki/log.q): Simple console logger, with color and log level configuration
 * `mail.q`: Sending e-mail via `mailx`
-* `csv.q`: CSV file reader and writer
+* [csv.q](https://github.com/BuaBook/kdb-common/wiki/csv.q): CSV file reader and writer
 
 ## Require Library Recommended
 
