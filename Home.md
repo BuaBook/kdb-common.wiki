@@ -9,7 +9,7 @@ All the libraries included are used within our primary kdb+ application which su
 A non-exclusive list of features includes:
 
 * [require.q](https://github.com/BuaBook/kdb-common/wiki/require.q): A dynamic code loading library
-* `log.q`: Simple console logger, with color and log level configuration
+* [log.q](https://github.com/BuaBook/kdb-common/wiki/log.q): Simple console logger, with color and log level configuration
 * `mail.q`: Sending e-mail via `mailx`
 * `csv.q`: CSV file reader and writer
 
