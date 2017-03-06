@@ -44,3 +44,9 @@ It can be enabled in one of 2 ways:
 * Set an environment variable `KDB_COLORS`
 * Pass `-logColors` as a command line argument into the process
 
+Color output looks as follows:
+
+![log.q Color Output](https://raw.githubusercontent.com/wiki/BuaBook/kdb-common/images/log-with-colors.png)
+
+
+
