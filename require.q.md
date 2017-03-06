@@ -1,6 +1,6 @@
 # Require - Code Loading Library
 
-This library is inspired by on RequireJS and other import systems within modern JavaScript applications. It allows the loading of _libraries_ into a kdb+ process and manages dependencies between them to aid separation of code into small, reusable components.
+This library is inspired by RequireJS and other import systems within JavaScript applications. It allows the loading of _libraries_ into a kdb+ process and manages dependencies between them to aid separation of code into small, reusable components.
 
 ## What is a Library?
 
