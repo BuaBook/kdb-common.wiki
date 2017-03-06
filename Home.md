@@ -8,11 +8,11 @@ All the libraries included are used within our primary kdb+ application which su
 
 A non-exclusive list of features includes:
 
-* `require.q`: A dynamic code loading library
+* [require.q](https://github.com/BuaBook/kdb-common/wiki/require.q): A dynamic code loading library
 * `log.q`: Simple console logger, with color and log level configuration
 * `mail.q`: Sending e-mail via `mailx`
 * `csv.q`: CSV file reader and writer
 
 ## Require Library Recommended
 
-It is recommended that you use the Require library to load other libraries into a kdb+ process. To add Require into your process initialisation, please follow *link*.
+It is recommended that you use the Require library to load other libraries into a kdb+ process. To add Require into your process initialisation, please follow the [initialisation section on the wiki](https://github.com/BuaBook/kdb-common/wiki/require.q#initialising-require).
