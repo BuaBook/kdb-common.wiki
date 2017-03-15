@@ -13,6 +13,7 @@ The libraries included are:
 * [mail.q](https://github.com/BuaBook/kdb-common/wiki/mail.q): Sending e-mail via `mailx`
 * [csv.q](https://github.com/BuaBook/kdb-common/wiki/csv.q): CSV file reader and writer
 * [ns.q](https://github.com/BuaBook/kdb-common/wiki/ns.q): Namespace and meta functionality
+* [convert.q](https://github.com/BuaBook/kdb-common/wiki/convert.q): Type conversion functions
 
 ## Require Library Recommended
 
