@@ -15,6 +15,7 @@ The libraries included are:
 * [ns.q](https://github.com/BuaBook/kdb-common/wiki/ns.q): Namespace and meta functionality
 * [convert.q](https://github.com/BuaBook/kdb-common/wiki/convert.q): Type conversion functions
 * [file.q](https://github.com/BuaBook/kdb-common/wiki/file.q): File and folder discovery
+* [os.q](https://github.com/BuaBook/kdb-common/wiki/os.q): Operating system abstraction library
 
 ## Require Library Recommended
 
