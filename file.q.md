@@ -46,7 +46,7 @@ Please note that folders that are symbolic links will be followed so you must en
 
 ## `.file.ensureDir`
 
-This function checks if the specified folder exists on disk already. If it doesn't it creates the folder before returning. It uses the OS library (LINK) to create the new folder
+This function checks if the specified folder exists on disk already. If it doesn't it creates the folder before returning. It uses the [OS library](https://github.com/BuaBook/kdb-common/wiki/os.q) to create the new folder
 
 ## `.file.loadDir`
 
@@ -54,7 +54,7 @@ This is a simple wrapper around `system "l"` with the conversion of a folder pat
 
 ## `.file.getCwd`
 
-This function returns the current working directory of the kdb process. It uses the OS library (LINK) to get the raw result from the OS and then ensures it's in a file path symbol format.
+This function returns the current working directory of the kdb process. It uses the [OS library](https://github.com/BuaBook/kdb-common/wiki/os.q) to get the raw result from the OS and then ensures it's in a file path symbol format.
 
 ### Example
 
