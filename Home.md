@@ -14,6 +14,7 @@ The libraries included are:
 * [csv.q](https://github.com/BuaBook/kdb-common/wiki/csv.q): CSV file reader and writer
 * [ns.q](https://github.com/BuaBook/kdb-common/wiki/ns.q): Namespace and meta functionality
 * [convert.q](https://github.com/BuaBook/kdb-common/wiki/convert.q): Type conversion functions
+* [file.q](https://github.com/BuaBook/kdb-common/wiki/file.q): File and folder discovery
 
 ## Require Library Recommended
 
