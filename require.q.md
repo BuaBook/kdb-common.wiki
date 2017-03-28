@@ -6,7 +6,7 @@ This library is inspired by RequireJS and other import systems within JavaScript
 
 We define a library to be a collection of q-script files that are related by a common prefix. In the simplest case, a library can be a single q-script with the name equalling the library name (e.g. `log.q` provides the `log` library). We also assume that the library name matches the namespace used for that library (e.g. `log` library uses `.log` namespace).
 
-To allow code within a single library to also be split into separate files, files with the same common prefix are assumed to be the same library. The suffixes used to determine this are: `.q`, `.k`, `.*.q`, `.*.k`, `.q_`, `.*.q_`.
+To allow code within a single library to also be split into separate files, files with the same common prefix are assumed to be the same library. The suffixes used to determine this are: `.q`, `.k`, `.*.q`, `.*.k`, `.q_`, `.*.q_`. Note that with the prefixes `.*.q`, `.*.k` and `.*.q_`, `log.q` and, for example, `log.extra.q` would be classified as the same library and would both be loaded as part of the `log` library.
 
 ## Initialising Require
 
