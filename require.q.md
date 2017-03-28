@@ -51,6 +51,23 @@ For example, if you need to use `.type.isInteger` from the `type` library in som
 }
 ```
 
+### Currently Loaded Libraries
+
+The Require library keeps track of all libraries that are loaded (and initialised). This is used internally to know which libraries to load from disk but can also be used to manually see which libraries are within the process.
+
+The table `.require.loadedLibs` provides this detail:
+
+```
+q) .require.lib`ns
+...
+q) .require.loadedLibs
+lib    | loaded loadedTime                    inited initedTime                    files
+-------| -------------------------------------------------------------------------------------------------------------------------
+require| 1      2017.03.28D11:02:03.627790000 1      2017.03.28D11:02:03.627790000 ()
+type   | 1      2017.03.28D11:02:03.627790000 0                                    ,`:C:\Users\jasra_000\git\kdb-common/src/type.q
+ns     | 1      2017.03.28D11:02:03.627790000 0                                    ,`:C:\Users\jasra_000\git\kdb-common/src/ns.q
+```
+
 ## Discoverability
 
 As part of Require's initialisation, it uses the current working directory or specified directory as the root for all files it can load. The current root directory in use is stored in `.require.location.root` and all the discovered files in `.require.location.discovered`.
