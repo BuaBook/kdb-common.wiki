@@ -39,8 +39,8 @@ For example, if you need to use `.type.isInteger` from the `type` library in som
 ```q
 // your-lib.q
 
-/ Loads the "util" library (if not already loaded)
-.require.lib `util;
+/ Loads the "type" library (if not already loaded)
+.require.lib `type;
 
 .lib.intSum:{[x;y]
     if[(not .type.isInteger x) || not .type.isInteger y];
