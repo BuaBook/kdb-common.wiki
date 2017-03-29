@@ -31,5 +31,14 @@ js) Wed Mar 15 2017 16:55:41 GMT+0000 (GMT Standard Time)
 
 Converts between a standard kdb file path type and a string. This can be useful for files you load with `get` (which requires a file path type) and `system "l"` which requires a string.
 ﻿
+## `.convert.ipOctalToSymbol`
 
+Converts an IP address in octal form to the standard IPv4 address layout as a symbol.
+
+```q
+q) .z.a
+167837945i
+q) .convert.ipOctalToSymbol .z.a
+`10.1.0.249
+```
 ​
