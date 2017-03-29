@@ -8,15 +8,15 @@ All the libraries included are used within our primary kdb+ application which su
 
 The libraries included are:
 
-* [require.q](https://github.com/BuaBook/kdb-common/wiki/require.q): A dynamic code loading library
+* [convert.q](https://github.com/BuaBook/kdb-common/wiki/convert.q): Type conversion functions
+* [cron.q](https://github.com/BuaBook/kdb-common/wiki/cron.q): Job scheduler
+* [csv.q](https://github.com/BuaBook/kdb-common/wiki/csv.q): CSV file reader and writer
+* [file.q](https://github.com/BuaBook/kdb-common/wiki/file.q): File and folder discovery
 * [log.q](https://github.com/BuaBook/kdb-common/wiki/log.q): Simple console logger, with color and log level configuration
 * [mail.q](https://github.com/BuaBook/kdb-common/wiki/mail.q): Sending e-mail via `mailx`
-* [csv.q](https://github.com/BuaBook/kdb-common/wiki/csv.q): CSV file reader and writer
 * [ns.q](https://github.com/BuaBook/kdb-common/wiki/ns.q): Namespace and meta functionality
-* [cron.q](https://github.com/BuaBook/kdb-common/wiki/cron.q): Job scheduler
-* [convert.q](https://github.com/BuaBook/kdb-common/wiki/convert.q): Type conversion functions
-* [file.q](https://github.com/BuaBook/kdb-common/wiki/file.q): File and folder discovery
 * [os.q](https://github.com/BuaBook/kdb-common/wiki/os.q): Operating system abstraction library
+* [require.q](https://github.com/BuaBook/kdb-common/wiki/require.q): A dynamic code loading library
 
 ## Require Library Recommended
 
