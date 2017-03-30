@@ -41,4 +41,15 @@ q) .z.a
 q) .convert.ipOctalToSymbol .z.a
 `10.1.0.249
 ```
+
+## `.convert.listToString`
+
+Converts a list into a string, separated by commas, useful for logging to the console. This function has higher performance than `.Q.s1` for printing lists.
+
+```q
+q) .convert.listToString `a`b`c
+"a, b, c"
+q) .convert.listToString 1 2 3
+"1, 2, 3"
+```
 ​
