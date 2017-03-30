@@ -24,3 +24,11 @@ The libraries included are:
 It is recommended that you use the Require library to load other libraries into a kdb+ process. To add Require into your process initialisation, please follow the [initialisation section on the wiki](https://github.com/BuaBook/kdb-common/wiki/require.q#initialising-require).
 
 If you choose not to use Require, you must ensure that all the dependencies between the libraries are fulfilled as part of your loading functionality
+
+## Licensing
+
+This library is licensed under the Apache License 2.0:
+
+> A permissive license whose main conditions require preservation of copyright and license notices. Contributors provide an express grant of patent rights. Licensed works, modifications, and larger works may be distributed under different terms and without source code.
+
+For more details, please see [https://choosealicense.com/licenses/apache-2.0/](https://choosealicense.com/licenses/apache-2.0/).
