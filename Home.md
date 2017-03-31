@@ -18,6 +18,7 @@ The libraries included are:
 * [ns.q](https://github.com/BuaBook/kdb-common/wiki/ns.q): Namespace and meta functionality
 * [os.q](https://github.com/BuaBook/kdb-common/wiki/os.q): Operating system abstraction library
 * [require.q](https://github.com/BuaBook/kdb-common/wiki/require.q): A dynamic code loading library
+* [util.q](https://github.com/BuaBook/kdb-common/wiki/util.q): Other utility functions
 
 ## Require Library Recommended
 
