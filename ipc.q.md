@@ -26,20 +26,23 @@ handle| targetHostPort connectTime
 
 Inbound connection tracking is optional and can be configured by changing the `.ipc.cfg.enableInboundConnTracking` boolean.
 
-If enabled, the [Event Management library](https://github.com/BuaBook/kdb-common/wiki/event.q) will be loaded to allow it to listen to inbound port open and close events.
+If enabled, the [Event Management library](https://github.com/BuaBook/kdb-common/wiki/event.q) will be loaded to allow it to listen to inbound port and websocket open / close events.
 
 All inbound connections will be stored in `.ipc.inbound`.
 
 ### Example
 
 ```q
-Notifying listeners of event [ Event: port.open ] [ Args: 296i ]
-New inbound connection on handle 296 [ IP Address: 127.0.0.1 ] [ User: jasra_000 ]
+Notifying listeners of event [ Event: websocket.open ] [ Args: 496i ]
+New inbound websocket connection on handle 496 [ IP Address: 127.0.0.1 ] [ User: unknown ]
+Notifying listeners of event [ Event: port.open ] [ Args: 492i ]
+New inbound kdb connection on handle 492 [ IP Address: 127.0.0.1 ] [ User: jasra_000 ]
 
-q) .ipc.inbound
-handle| sourceIp  user      connectTime
-------| -------------------------------------------------
-296   | 127.0.0.1 jasra_000 2017.03.31D10:18:57.534301000
+q).ipc.inbound
+handle| sourceIp  user      connectTime                   connectType
+------| -------------------------------------------------------------
+496   | 127.0.0.1 unknown   2017.03.31D10:35:51.783433000 websocket
+492   | 127.0.0.1 jasra_000 2017.03.31D10:35:55.109387000 kdb
 ```
 
 ```q
