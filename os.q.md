@@ -10,7 +10,29 @@ Any new commands should be mirrored across Windows and Linux where possible.
 
 ## `.os.run`
 
-Use this function to execute the OS functionality. As of writing the current commands are supported:
+Use this function to execute the OS functionality
+
+### Example
+
+```q
+q) .os.run[`pwd;::]
+Running system command: "echo %cd%"
+"C:\\Users\\jasra_000\\git\\kdb-common "
+
+/ Ensure the file library is loaded
+q) newFolder:.convert.hsymToString ` sv .file.getCwd[],`mkdirTest
+q) .os.run[`mkdir; newFolder]
+Running system command: "mkdir C:\Users\jasra_000\git\kdb-common\mkdirTest"
+q)
+```
+
+## `.os.isProcessAlive`
+
+This function returns a boolean if the specified PID is valid and exists on the current server.
+
+## Available Commands
+
+As of writing the current commands are supported:
 
 * `mkdir`: Create a directory including an intermediate directories that do not exist
 * `rmdir`: Remove an empty directory
@@ -32,16 +54,3 @@ Use this function to execute the OS functionality. As of writing the current com
 * `which`: Find the full path of a shell command
 * `ver`: Query the version string of the application. On Linux, this references `/etc/system-release`
 * `cpuAssign`: Returns the CPU cores that the current process is assigned to
-
-### Example
-
-```q
-q) .os.run[`pwd;::]
-Running system command: "echo %cd%"
-"C:\\Users\\jasra_000\\git\\kdb-common "
-
-/ Ensure the file library is loaded
-q) newFolder:.convert.hsymToString ` sv .file.getCwd[],`mkdirTest
-q) .os.run[`mkdir; newFolder]
-Running system command: "mkdir C:\Users\jasra_000\git\kdb-common\mkdirTest"
-q)
