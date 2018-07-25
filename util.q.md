@@ -53,3 +53,38 @@ This function will unenumerate any enumerated columns in an unkeyed table.
 ## `.util.renameColumn`
 
 This function allows you to rename a column, or columns, in a table. The table should be unkeyed prior to passing into this function.
+
+## `.util.getTableCounts`
+
+This function returns the number of rows in root namespace tables. Optionally, you can specify a subset of the tables to return the counts for
+
+## `.util.clearTable`
+
+This function empties any root namespace table specified.
+
+## `.util.isDistinct`
+
+This function checks if a list contains only unique elements.
+
+```
+q) .util.isDistinct 1 1 1 2 3 4 5
+0b
+q) .util.isDistinct 1 2 3 4 5
+1b
+```
+
+## `.util.findAndReplace`
+
+A standard string find and replace function. This function supports multiple "find" and "replace" values as long as there are an equal number of find and replace values.
+
+```
+q) .util.findAndReplace["a b.c"; " "; "/"]
+"a/b.c"
+
+/ Note in this case when replacing multiple characters with the same one, the length of the 'find' and 'replace' argument must be the same
+q) .util.findAndReplace["a b.c"; " ."; 2#"/"]
+"a/b/c"
+
+q) .util.findAndReplace["a b.c"; " ."; "/,"]
+"a/b,c"
+```
