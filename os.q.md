@@ -22,7 +22,6 @@ Use this function to execute the OS functionality. As of writing the current com
 * `ln`: Create a symbolic link
 * `mv`: Move a file or folder
 * `cpFolder`: Copy a folder and it's contents
-
 * `pidCheck`: If the specified PID is active on the current server
 * `sigint`: Send a SIGINT signal to the specified PID
 * `sigterm`: Send a SIGTERM signal to the specified PID
