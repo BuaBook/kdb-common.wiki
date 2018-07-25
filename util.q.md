@@ -81,7 +81,8 @@ A standard string find and replace function. This function supports multiple "fi
 q) .util.findAndReplace["a b.c"; " "; "/"]
 "a/b.c"
 
-/ Note in this case when replacing multiple characters with the same one, the length of the 'find' and 'replace' argument must be the same
+/ Note in this case when replacing multiple characters with the same one,
+/ the length of the 'find' and 'replace' argument must be the same
 q) .util.findAndReplace["a b.c"; " ."; 2#"/"]
 "a/b/c"
 
