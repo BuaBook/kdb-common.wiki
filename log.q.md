@@ -48,5 +48,16 @@ Color output looks as follows:
 
 ![log.q Color Output](https://raw.githubusercontent.com/wiki/BuaBook/kdb-common/images/log-with-colors.png)
 
+## Changing Process Identifier
 
+By default, the process is identified by its PID, in the form `pid-*pid*`. However, you can change it any point to be more descriptive by setting `.log.process`:
 
+```
+q) .log.info "Hi"
+
+q).log.info "Hi"
+2018.08.24 15:36:02.709 INFO pid-87646 jrajasansir 0 Hi
+q) .log.process:`myProcess
+q) .log.info "Hi again"
+2018.08.24 15:36:31.161 INFO myProcess jrajasansir 0 Hi again
+```
