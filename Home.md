@@ -2,7 +2,7 @@
 
 The wiki section of this repository provides details on the libraries that are provided within this "common" package.
 
-All the libraries included are used within our primary kdb+ application which supports [BuaBook](www.buabook.com). If you have any issues, please raise a GitHub issue and we will investigate.
+All the libraries included are used within our primary kdb+ application which supported [BuaBook](https://www.buabook.com). If you have any issues, please raise a GitHub issue and we will investigate.
 
 ## Library Summary
 
