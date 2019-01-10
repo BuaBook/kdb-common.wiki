@@ -89,3 +89,24 @@ q) .util.findAndReplace["a b.c"; " ."; 2#"/"]
 q) .util.findAndReplace["a b.c"; " ."; "/,"]
 "a/b,c"
 ```
+
+## `.util.gc`
+
+A simple wrapper function around the built-in `.Q.gc` function to provide logging regarding the amount of memory returned to the Operating System. The change in memory usage is returned.
+
+```
+q) a:til 1000000000
+q) delete a from `.
+q) .util.gc[]
+2019.01.10 10:22:19.290 INFO pid-9258 jas 0 Running garbage collection
+2019.01.10 10:22:19.892 INFO pid-9258 jas 0 Garbage collection complete [ Returned to OS (from heap): 8192 MB ] [ Time: 0D00:00:00.601529000 ]
+
+used| 1136
+heap| 8589934592
+peak| 0
+wmax| 0
+mmap| 0
+mphy| 0
+syms| 0
+symw| 0
+```
