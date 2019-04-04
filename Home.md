@@ -27,7 +27,15 @@ The libraries included are:
 
 It is recommended that you use the Require library to load other libraries into a kdb+ process. To add Require into your process initialisation, please follow the [initialisation section on the wiki](https://github.com/BuaBook/kdb-common/wiki/require.q#initialising-require).
 
-If you choose not to use Require, you must ensure that all the dependencies between the libraries are fulfilled as part of your loading functionality
+If you choose not to use Require, you must ensure that all the dependencies between the libraries are fulfilled as part of your loading functionality.
+
+## Additional Libraries
+
+Below is a list of libraries that are built on top of the kdb-common libraries:
+
+* [kdb-systemd](https://github.com/jasraj/kdb-systemd) - systemd Notification Interface for kdb
+
+If you have an open-source library built on top of kdb-common that you would like to list here, please modify this file and send me a pull request.
 
 ## Licensing
 
