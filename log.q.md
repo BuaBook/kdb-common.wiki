@@ -4,7 +4,10 @@ This library is inspired by Java's `log4j` and similar logging systems providing
 
 * Consistent logging information
 * Configurable log level support from TRACE to FATAL
-* Log coloring at warning and error levels
+* Multiple default logging formats and support for extensions
+  * Basic logging
+  * Color logging for WARN, ERROR and FATAL log levels
+  * `syslog` supported logging
 
 ## Log Format
 
@@ -30,21 +33,27 @@ By default when the log library is initialised, it defaults to `INFO`. If the pr
 The configured log level is printed when the library is initialised:
 
 ```
-Logging enabled [ Level: INFO ]
+Logging enabled [ Level: INFO ] [ Current Logger: `.log.loggers.basic ]
 ```
 
 You can use `.log.setLevel` to change it as necessary post initialisation.
 
-## Enabling Color Logging
+## Changing the Logger
 
-When log coloring is enable, the log level is highlighted for `WARN`, `ERROR` and `FATAL` messages to make it easier to see.
+The following loggers are supplied by default:
 
-It can be enabled in one of 2 ways:
+* `.log.loggers.basic`: Simple space-separated logging
+* `.log.loggers.color`: Space-separated logging with color highlighting for WARN, ERROR and FATAL levels
+* `.log.loggers.syslog`: `syslog` compatible space-separated logging
+* `.log.loggers.json`: JSON formatted logging
 
-* Set an environment variable `KDB_COLORS`
-* Pass `-logColors` as a command line argument into the process
+By default, the basic logger will be enabled but the other loggers can be selected by the following:
 
-Color output looks as follows:
+* `.log.loggers.color`: If the environment variable `KDB_COLORS` or the command line argument `-logColors` is specified
+* `.log.loggers.syslog`: If the environment variable `KDB_LOG_SYSLOG` or the command line argument `-logSyslog` is specified
+* `.log.loggers.json`: If the environment variable `KDB_LOG_JSON` or the command line argument `-logJson` is specified
+
+For example, color output looks as follows:
 
 ![log.q Color Output](https://raw.githubusercontent.com/wiki/BuaBook/kdb-common/images/log-with-colors.png)
 
@@ -60,4 +69,36 @@ q).log.info "Hi"
 q) .log.process:`myProcess
 q) .log.info "Hi again"
 2018.08.24 15:36:31.161 INFO myProcess jrajasansir 0 Hi again
+```
+
+## Adding Your Own Logger
+
+To add your own logger, you must modify the dictionary `.log.cfg.loggers`:
+
+1. The key of the dictonary is a symbol reference to the logging function to use
+2. The value of the dictionary is a function that determines when the function should be used
+
+NOTE: That the first function that returns true will be the logger selected.
+
+The logging function defined must accept the following 3 arguments:
+
+* `fd`: The file descriptor to output the log line
+* `lvl`: The log level of the current message as a symbol (e.g. `` `INFO``)
+* `message`: The log message as a string
+
+Once the configuration dictionary has been modifed, call `.log.setLogger`.
+
+### Example
+
+```
+q) .jas.customLogger:{[fd; lvl; message] -1 " " sv ("Logging: ";string lvl;message) };
+
+/ Make .jas.customLogger the first entry in the config dictionary and always be used
+q) .log.cfg.loggers:(enlist[`.jas.customLogger]!enlist { 1b }),.log.cfg.loggers;
+q) .log.setLogger[];
+
+Logging enabled [ Level: INFO ] [ Current Logger: `.jas.customLogger ]
+
+q) .log.info "A log message";
+Logging:  INFO A log message
 ```
