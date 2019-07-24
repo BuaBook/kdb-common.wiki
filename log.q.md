@@ -4,10 +4,12 @@ This library is inspired by Java's `log4j` and similar logging systems providing
 
 * Consistent logging information
 * Configurable log level support from TRACE to FATAL
-* Multiple default logging formats and support for extensions
+* Multiple logging formats
   * Basic logging
   * Color logging for WARN, ERROR and FATAL log levels
-  * `syslog` supported logging
+  * `syslog` compatible logging
+  * JSON logging
+* Custom logging functions
 
 ## Log Format
 
