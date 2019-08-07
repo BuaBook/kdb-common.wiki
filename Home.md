@@ -21,6 +21,7 @@ The libraries included are:
 * [require.q](https://github.com/BuaBook/kdb-common/wiki/require.q): A dynamic code loading library
 * [slack.q](https://github.com/BuaBook/kdb-common/wiki/slack.q): Send messages to Slack via WebHook
 * [time.q](https://github.com/BuaBook/kdb-common/wiki/time.q): Time accessor and utility library
+* [tz.q](https://github.com/BuaBook/kdb-common/wiki/tz.q): Timezone conversion library
 * [util.q](https://github.com/BuaBook/kdb-common/wiki/util.q): Other utility functions
 
 ## Require Library Recommended
