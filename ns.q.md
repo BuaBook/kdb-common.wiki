@@ -40,6 +40,82 @@ q)) .ns.resolveFunctionName .z.s
 `.bb.testFunc
 ```
 
+## `.ns.isSet`
+
+This function determines if the namespace reference specified is exists or not in the current process (via protected execution).
+
+Example:
+
+```q
+q) .ns.isSet `.ref.does.not.exist
+0b
+q) .ref.does.exist:1b
+q) .ns.isSet `.ref.does.exist
+1b
+```
+
+## `.ns.getFunctionArguments`
+
+This function returns the list of arguments the specified function expects to be executed. The function can be passed by reference or by value.
+
+Example:
+
+```q
+q) .func.argCount:{[arg1; arg2] arg1 + arg2 }
+
+/ Pass by reference
+q).ns.getFunctionArguments `.func.argCount
+`arg1`arg2
+
+/ Pass by value
+q).ns.getFunctionArguments .func.argCount
+`arg1`arg2
+
+/ If reference specified does not exist
+q).ns.getFunctionArguments `.func.noFunction
+'FunctionDoesNotExistException (.func.noFunction)
+  [0]  .ns.getFunctionArguments `.func.noFunction
+```
+## `.ns.protectedExecute`
+
+Performs a protected execution (try/catch) of the specified function reference with the specified arguments.
+
+If the execution is sucessful, the executed function result is returned. If the execution fails, a dictionary is returned:
+
+* `isError`: Will be set to the constant symbol defined in `.ns.const.pExecFailure`
+* `errorMsg`: Will be set to the exception string that caused the function to fail
+
+If the version of kdb+ used is >= 3.5, the error dictionary will also include the error stack (in `backtrace`).
+
+The error stack collection can be disabled manually by setting `.ns.cfg.protectExecWithStack` to `0b`.
+
+Example:
+
+```q
+q) .pe.example:{[x;y] x+y}
+
+/ OK execution returns result
+q).ns.protectedExecute[`.pe.example; 1 2]
+3
+
+/ Failed execution returns error dictionary
+q).ns.protectedExecute[`.pe.example; (1;`a)]
+isError  | `PROT_EXEC_FAILED
+backtrace| "  [2]  .pe.example:{[x;y] x+y}\n                           ^\n  [..
+errorMsg | "type"
+
+/ 'backtrace' can be printed for additional detail
+q)-1 .ns.protectedExecute[`.pe.example; (1;`a)]`backtrace
+  [2]  .pe.example:{[x;y] x+y}
+                           ^
+  [1]  /home/jas/git/kdb-common/src/ns.q:116: .ns.protectedExecute:
+    $[.ns.cfg.protectExecWithStack;
+        :-105!(get func; args; { `isError`backtrace`errorMsg!(.ns.const.pExecFailure; .Q.sbt y; x) });
+             ^
+    / else
+  [0]  -1 .ns.protectedExecute[`.pe.example; (1;`a)]`backtrace
+```
+
 ## `.ns.executeFuncWithDict`
 
 This function allows you to execute functions from an input dictionary of those arguments. 
