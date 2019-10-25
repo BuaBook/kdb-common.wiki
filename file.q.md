@@ -73,3 +73,7 @@ q) .file.getCwd[]
 Running system command: "echo %cd%"
 `:C:\Users\jasra_000\git\kdb-common
 ```
+
+## `.file.isCompressed`
+
+This function returns true if the specified file has been compressed by kdb+ native compression.
