@@ -8,6 +8,7 @@ All the libraries included are used within our primary kdb+ application which su
 
 The libraries included are:
 
+* [cargs.q](https://github.com/BuaBook/kdb-common/wiki/cargs.q): Enhanced command-line argument parser
 * [convert.q](https://github.com/BuaBook/kdb-common/wiki/convert.q): Type conversion functions
 * [cron.q](https://github.com/BuaBook/kdb-common/wiki/cron.q): Job scheduler
 * [csv.q](https://github.com/BuaBook/kdb-common/wiki/csv.q): CSV file reader and writer
