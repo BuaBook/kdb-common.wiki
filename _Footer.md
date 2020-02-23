@@ -1,2 +1,2 @@
 ***
-Copyright (C) Sport Trades Ltd 2017 - 2019
+Copyright (C) Sport Trades Ltd 2017 - 2020

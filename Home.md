@@ -10,18 +10,19 @@ The libraries included are:
 
 * [cargs.q](https://github.com/BuaBook/kdb-common/wiki/cargs.q): Enhanced command-line argument parser
 * [convert.q](https://github.com/BuaBook/kdb-common/wiki/convert.q): Type conversion functions
-* [cron.q](https://github.com/BuaBook/kdb-common/wiki/cron.q): Job scheduler
+* [cron.q](https://github.com/BuaBook/kdb-common/wiki/cron.q): Timer job scheduler
 * [csv.q](https://github.com/BuaBook/kdb-common/wiki/csv.q): CSV file reader and writer
 * [event.q](https://github.com/BuaBook/kdb-common/wiki/event.q): Event manager
 * [file.q](https://github.com/BuaBook/kdb-common/wiki/file.q): File and folder discovery
 * [ipc.q](https://github.com/BuaBook/kdb-common/wiki/ipc.q): Inter-process communication
 * [log.q](https://github.com/BuaBook/kdb-common/wiki/log.q): Simple console logger, with color and log level configuration
-* [mail.q](https://github.com/BuaBook/kdb-common/wiki/mail.q): Sending e-mail via `mailx`
+* [mail.q](https://github.com/BuaBook/kdb-common/wiki/mail.q): Sending e-mail via `mailx` / `mutt`
 * [ns.q](https://github.com/BuaBook/kdb-common/wiki/ns.q): Namespace and meta functionality
 * [os.q](https://github.com/BuaBook/kdb-common/wiki/os.q): Operating system abstraction library
 * [require.q](https://github.com/BuaBook/kdb-common/wiki/require.q): A dynamic code loading library
 * [slack.q](https://github.com/BuaBook/kdb-common/wiki/slack.q): Send messages to Slack via WebHook
 * [time.q](https://github.com/BuaBook/kdb-common/wiki/time.q): Time accessor and utility library
+* [type.q](https://github.com/BuaBook/kdb-common/wiki/type.q): Type checking and normalisation functions
 * [tz.q](https://github.com/BuaBook/kdb-common/wiki/tz.q): Timezone conversion library
 * [util.q](https://github.com/BuaBook/kdb-common/wiki/util.q): Other utility functions
 
