@@ -52,4 +52,31 @@ q) .convert.listToString `a`b`c
 q) .convert.listToString 1 2 3
 "1, 2, 3"
 ```
-​
+
+## `.convert.tableToHtml`
+
+Converts a kdb table into a HTML representation (`<table>`) for display on a web-page or e-mail.
+
+The column names are returned as a `<th>` element within a `<thead>` to allow for separate styling compared to the table contents. Each row is separated by a new line (`\n`).
+
+```q
+q) tbl:flip `a`b`c`d!5?/:(`3; 13123; 5f;enlist "a string")
+
+q) tbl
+a   b     c         d
+------------------------------
+mil 12873 2.892601  "a string"
+igf 11354 0.4194429 "a string"
+kao 6234  0.9799536 "a string"
+baf 11109 1.87819   "a string"
+kfh 1492  3.068726  "a string"
+
+q) -1 .convert.tableToHtml tbl
+
+<table><thead><tr><th>a</th><th>b</th><th>c</th><th>d</th></tr></thead>
+<tr><td>mil</td><td>12873</td><td>2.892601</td><td>a string</td></tr>
+<tr><td>igf</td><td>11354</td><td>0.4194429</td><td>a string</td></tr>
+<tr><td>kao</td><td>6234</td><td>0.9799536</td><td>a string</td></tr>
+<tr><td>baf</td><td>11109</td><td>1.87819</td><td>a string</td></tr>
+<tr><td>kfh</td><td>1492</td><td>3.068726</td><td>a string</td></tr></table>
+```
