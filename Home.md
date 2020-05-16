@@ -21,6 +21,7 @@ The libraries included are:
 * [os.q](https://github.com/BuaBook/kdb-common/wiki/os.q): Operating system abstraction library
 * [require.q](https://github.com/BuaBook/kdb-common/wiki/require.q): A dynamic code loading library
 * [slack.q](https://github.com/BuaBook/kdb-common/wiki/slack.q): Send messages to Slack via WebHook
+* [terminal.q](https://github.com/BuaBook/kdb-common/wiki/terminal.q): Terminal window size tracking
 * [time.q](https://github.com/BuaBook/kdb-common/wiki/time.q): Time accessor and utility library
 * [type.q](https://github.com/BuaBook/kdb-common/wiki/type.q): Type checking and normalisation functions
 * [tz.q](https://github.com/BuaBook/kdb-common/wiki/tz.q): Timezone conversion library
