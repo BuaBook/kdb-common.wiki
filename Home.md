@@ -26,6 +26,7 @@ The libraries included are:
 * [type.q](https://github.com/BuaBook/kdb-common/wiki/type.q): Type checking and normalisation functions
 * [tz.q](https://github.com/BuaBook/kdb-common/wiki/tz.q): Timezone conversion library
 * [util.q](https://github.com/BuaBook/kdb-common/wiki/util.q): Other utility functions
+* [wsc.q](https://github.com/BuaBook/kdb-common/wiki/wsc.q): WebSocket client connection library
 
 ## Require Library Recommended
 
