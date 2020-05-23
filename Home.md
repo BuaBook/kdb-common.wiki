@@ -40,6 +40,7 @@ Below is a list of libraries that are built on top of the kdb-common libraries:
 
 * [kdb-systemd](https://github.com/jasraj/kdb-systemd) - systemd Notification Interface for kdb
 * [kdb-elasticsearch](https://github.com/jasraj/kdb-elasticsearch) - Elasticsearch Interface for kdb
+* [kdb-base64](https://github.com/jasraj/kdb-base64) - Base64 Encoder and Decoder for kdb
 
 If you have an open-source library built on top of kdb-common that you would like to list here, please modify this file and send me a pull request.
 
