@@ -14,6 +14,7 @@ The libraries included are:
 * [csv.q](https://github.com/BuaBook/kdb-common/wiki/csv.q): CSV file reader and writer
 * [event.q](https://github.com/BuaBook/kdb-common/wiki/event.q): Event manager
 * [file.q](https://github.com/BuaBook/kdb-common/wiki/file.q): File and folder discovery
+* [http.q](https://github.com/BuaBook/kdb-common/wiki/http.q): HTTP query library
 * [ipc.q](https://github.com/BuaBook/kdb-common/wiki/ipc.q): Inter-process communication
 * [log.q](https://github.com/BuaBook/kdb-common/wiki/log.q): Simple console logger, with color and log level configuration
 * [mail.q](https://github.com/BuaBook/kdb-common/wiki/mail.q): Sending e-mail via `mailx` / `mutt`
