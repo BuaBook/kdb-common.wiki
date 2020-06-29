@@ -15,6 +15,7 @@ The libraries included are:
 * [event.q](https://github.com/BuaBook/kdb-common/wiki/event.q): Event manager
 * [file.q](https://github.com/BuaBook/kdb-common/wiki/file.q): File and folder discovery
 * [http.q](https://github.com/BuaBook/kdb-common/wiki/http.q): HTTP query library
+* [if.q](https://github.com/BuaBook/kdb-common/wiki/if.q): Interface library
 * [ipc.q](https://github.com/BuaBook/kdb-common/wiki/ipc.q): Inter-process communication
 * [log.q](https://github.com/BuaBook/kdb-common/wiki/log.q): Simple console logger, with color and log level configuration
 * [mail.q](https://github.com/BuaBook/kdb-common/wiki/mail.q): Sending e-mail via `mailx` / `mutt`
@@ -33,7 +34,16 @@ The libraries included are:
 
 It is recommended that you use the Require library to load other libraries into a kdb+ process. To add Require into your process initialisation, please follow the [initialisation section on the wiki](https://github.com/BuaBook/kdb-common/wiki/require.q#initialising-require).
 
-If you choose not to use Require, you must ensure that all the dependencies between the libraries are fulfilled as part of your loading functionality.
+If you choose not to use `require.q`, your dependency manager should implement:
+
+* `.require.lib[library]`: Load the files related to the specified library and then initialise it by calling `.*library*.init[]`
+* `.require.libNoInit[library]`: Load the files related to the specified library only
+
+### Expected Interfaces
+
+As of version *kdb-common-1.2.0-2020.06.29*, a new interface library (`if.q`) has been added to allow implementations of common logic to be implemented by an external system. This allows easier integration with an existing system.
+
+When not using `require.q`, ensure all expected interfaces have a default set. See [if.q](https://github.com/BuaBook/kdb-common/wiki/if.q) for the interface list.
 
 ## Additional Libraries
 
