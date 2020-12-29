@@ -1,12 +1,20 @@
 # Operating System Abstraction Library
 
-This library provides an abstraction layer to some commonly used Operating System functionality that differs between Linux and Windows.
+This library provides an abstraction layer to some commonly used Operating System functionality.
+
+Currently supported:
+
+* Windows (`w`)
+* Linux (`l`)
+* Mac OS X (`m`)
 
 ## `.os.availableCommands`
 
-This function returns the available commands for the operating system that the kdb process is running on.
+This function returns the available commands for the operating system that the kdb process is running on
 
-Any new commands should be mirrored across Windows and Linux where possible.
+## `.os.type`
+
+Set on library initialisation with the current OS type as a symbol (e.g. `l` = Linux)
 
 ## `.os.run`
 
@@ -28,13 +36,43 @@ q)
 
 ## `.os.isProcessAlive`
 
-This function returns a boolean if the specified PID is valid and exists on the current server.
+This function returns a boolean if the specified PID is valid and exists on the current server (using the `pidCheck` OS command)
+
+## `.os.getTerminalSize`
+
+This function returns the current terminal window size in 'system "c"' format - *lines* *columns* (using the `terminalSize` OS command)
+
+### Example
+
+```q
+q).os.getTerminalSize[]
+Running system command: "stty size"
+"85 156"
+```
+
+## `.os.isInteractiveSession`
+
+This function returns true if the kdb process is running in an interactive session, false otherwise
+
+### Example
+
+```q
+q).os.isInteractiveSession[]
+Running system command: "tty --quiet; echo $?"
+1b
+```
+
+```
+> echo '.require.init[]; .require.lib`os; .os.isInteractiveSession[]' | $QHOME/l64/q src/require.q
+...
+Initialised library: os
+Running system command: "tty --quiet; echo $?"
+0b
+```
 
 ## Available Commands
 
-As of writing the current commands are supported:
-
-* `mkdir`: Create a directory including an intermediate directories that do not exist
+* `mkdir`: Create a directory including any intermediate directories that do not exist
 * `rmdir`: Remove an empty directory
 * `pwd`: Print the current working directory
 * `rm`: Delete a non read-only file, logging what is being deleted
@@ -52,5 +90,7 @@ As of writing the current commands are supported:
 * `tail`: Return the latest lines from a file
 * `procCount`: Query the number of CPU cores on the current server
 * `which`: Find the full path of a shell command
-* `ver`: Query the version string of the application. On Linux, this references `/etc/system-release`
+* `ver`: Query the version string of the application
 * `cpuAssign`: Returns the CPU cores that the current process is assigned to
+* `terminalSize`: The size of the current terminal that process is running within
+* `isInteractive`: If the current process is running within an interactive terminal or not
