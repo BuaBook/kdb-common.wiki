@@ -30,7 +30,21 @@ js) Wed Mar 15 2017 16:55:41 GMT+0000 (GMT Standard Time)
 ## `.convert.hsymToString` / `.convert.stringToHsym`
 
 Converts between a standard kdb file path type and a string. This can be useful for files you load with `get` (which requires a file path type) and `system "l"` which requires a string.
-﻿
+
+```q
+/ Equivalent to: hsym `$"/a/path"
+q) .convert.stringToHsym "/a/path"
+`:/a/path
+
+q) .convert.stringToHsym .z.d
+`:2021.01.08
+```
+
+```q
+q) .convert.hsymToString `:/a/hdb/path
+"/a/hdb/path"
+```
+
 ## `.convert.ipOctalToSymbol`
 
 Converts an IP address in octal form to the standard IPv4 address layout as a symbol.
@@ -51,6 +65,19 @@ q) .convert.listToString `a`b`c
 "a, b, c"
 q) .convert.listToString 1 2 3
 "1, 2, 3"
+```
+
+## `.convert.bytesToLong`
+
+Converts bytes into it's equivalent as a long integer. Any byte lists shorter than 8 will be padded appropriately
+
+```q
+q) .convert.bytesToLong 0x0a
+10
+q) .convert.bytesToLong 0x01ff0a
+130826
+q) .convert.bytesToLong 0x000000000000000001
+'TooManyBytesException
 ```
 
 ## `.convert.tableToHtml`
