@@ -13,16 +13,67 @@ To allow code within a single library to also be split into separate files, file
 To start using Require within your application, you must load and initialise the library manually:
 
 ```q
-q) system "l src/require.q"
-q) .require.init[]
-Require library initialised [ Root: :C:\Users\jasra_000\git\kdb-common ]
-Library root location refreshed [ File Count: 29 ]
+q) system "l /path/to/kdb-common/src/require.q"
 ```
 
-There are 2 ways to initialise the library:
+The library must then be initialised. There are a number of options, depending on the customisation required:
 
-* `.require.init[]` : This will use the current working directory as the root folder to discover files
-* `.require.init path` : This will use the specified path as the root folder to discover files
+* `.require.init[]`: Uses the current folder as the root to discover files
+* `.require.init *path*`: Uses the specified path as the root folder to discover files
+* Setting `.require.location.discovered`: Manually define list of files to use with require
+
+The scanning of files is only done on initialisation, any added or removed files will not be reflected in this list. You should use `.require.rescanRoot` to update the list before attempting to load a newly defined library.
+
+### Current Folder as Root
+
+By calling `.require.init` with no arguments, it will take the current working directory (equivalent of `pwd`) as the root folder and scan for all files underneath this folder.
+
+```bash
+> cd /home/jas/git/kdb-common
+> rlwrap $QHOME/l64/q src/require.q
+```
+
+```q
+q) .require.init[]
+Library root location refreshed [ File Count: 51 ]
+q) .require.location.root
+`:/home/jas/git/kdb-common
+```
+
+### Specific Folder as Root
+
+By calling `.require.init` with a single folder-path argument, it will use the specified folder as the root folder and scan for all files underneath this folder.
+
+```bash
+> rlwrap $QHOME/l64/q /home/jas/git/kdb-common/src/require.q
+```
+
+```q
+/ Equivalent to the "current folder as root" example
+q).require.init `$":/home/jas/git/kdb-common"
+Library root location refreshed [ File Count: 51 ]
+q) .require.location.root
+`:/home/jas/git/kdb-common
+```
+
+### Custom File List
+
+In the case where there are files from multiple distinct locations on the filesystem that should be exposed to 'require', override the default `.require.rescanRoot` function to build the `.require.location.discovered` list of files manually.
+
+Notes:
+
+* `.require.i.tree` can be used to descend within a list of folders.
+* `.require.location.root` will be set to the current working directory regardless of the list of files present, so should be ignored
+
+```bash
+> rlwrap $QHOME/l64/q /home/jas/git/kdb-common/src/require.q
+```
+
+```q
+/ Need kdb-common and kdb-systemd here
+.require.rescanRoot:{ .require.location.discovered:raze .require.i.tree each `$(":/home/jas/git/kdb-common"; ":/home/jas/git/kdb-systemd"); };
+.require.init[];
+```
 
 ## Loading and Initialising Libraries
 
@@ -67,14 +118,6 @@ require| 1      2017.03.28D11:02:03.627790000 1      2017.03.28D11:02:03.6277900
 type   | 1      2017.03.28D11:02:03.627790000 0                                    ,`:C:\Users\jasra_000\git\kdb-common/src/type.q
 ns     | 1      2017.03.28D11:02:03.627790000 0                                    ,`:C:\Users\jasra_000\git\kdb-common/src/ns.q
 ```
-
-## Discoverability
-
-As part of Require's initialisation, it uses the current working directory or specified directory as the root for all files it can load. The current root directory in use is stored in `.require.location.root` and all the discovered files in `.require.location.discovered`.
-
-As this is only done on initialisation, any added or removed files will not be reflected in this list. You should use `.require.rescanRoot` to update the list before attempting to load a new library.
-
-If you require a more complex list of files that Require can use, you can manually set the list of files in `.require.location.discovered` prior to calling `.require.init`.
 
 ## Exceptions
 

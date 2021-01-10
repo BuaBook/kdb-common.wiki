@@ -52,8 +52,7 @@ Current kdb process terminal state [ Interactive: yes ]
 ```bash
 # Non-interactive session
 
-> echo '.require.init[]; .require.lib`terminal; -1 .Q.s .terminal.isInteractive[];' | $QHOME/l64/q s
-rc/require.q
+> echo '.require.init[]; .require.lib`terminal; -1 .Q.s .terminal.isInteractive[];' | $QHOME/l64/q src/require.q
 ...
 Running system command: "tty --quiet; echo $?"
 Current kdb process terminal state [ Interactive: no ]
