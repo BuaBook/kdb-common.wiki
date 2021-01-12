@@ -12,6 +12,7 @@ The libraries included are:
 * [convert.q](https://github.com/BuaBook/kdb-common/wiki/convert.q): Type conversion functions
 * [cron.q](https://github.com/BuaBook/kdb-common/wiki/cron.q): Timer job scheduler
 * [csv.q](https://github.com/BuaBook/kdb-common/wiki/csv.q): CSV file reader and writer
+* [env.q](https://github.com/BuaBook/kdb-common/wiki/env.q): Environment variable manager
 * [event.q](https://github.com/BuaBook/kdb-common/wiki/event.q): Event manager
 * [file.q](https://github.com/BuaBook/kdb-common/wiki/file.q): File and folder discovery
 * [http.q](https://github.com/BuaBook/kdb-common/wiki/http.q): HTTP query library
@@ -23,6 +24,7 @@ The libraries included are:
 * [os.q](https://github.com/BuaBook/kdb-common/wiki/os.q): Operating system abstraction library
 * [require.q](https://github.com/BuaBook/kdb-common/wiki/require.q): A dynamic code loading library
 * [slack.q](https://github.com/BuaBook/kdb-common/wiki/slack.q): Send messages to Slack via WebHook
+* [so.q](https://github.com/BuaBook/kdb-common/wiki/so.q): Shared object / DLL function manager
 * [terminal.q](https://github.com/BuaBook/kdb-common/wiki/terminal.q): Terminal window size tracking
 * [time.q](https://github.com/BuaBook/kdb-common/wiki/time.q): Time accessor and utility library
 * [type.q](https://github.com/BuaBook/kdb-common/wiki/type.q): Type checking and normalisation functions

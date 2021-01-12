@@ -16,6 +16,21 @@ This function returns the available commands for the operating system that the k
 
 Set on library initialisation with the current OS type as a symbol (e.g. `l` = Linux)
 
+## `.os.envPathSeparator`
+
+The separator character for PATH-type environment variables on the current OS:
+
+* Linux / Mac / Solaris: `:`
+* Windows: `;`
+
+## `.os.sharedObjectEnvVar`
+
+The PATH-type environment variable to use to search for shared libraries (see [so.q.md](so.q.md) for an implementation example):
+
+* Linux / Solaris: `LD_LIBRARY_PATH`
+* Mac: `DYLD_LIBRARY_PATH`
+* Windows: `PATH`
+
 ## `.os.run`
 
 Use this function to execute the OS functionality
