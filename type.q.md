@@ -15,6 +15,9 @@ At the simplest level, there is a `is*Type*` and `is*Type*List` function for eac
 * `.type.isNamespace`: A kdb namespace
 * `.type.isAtom`: Any atomic value
 * `.type.isList`: Any list
+* `.type.isTypedList`: A list of single type
+* `.type.isGenericList`: A list of multiple types (i.e. `0h` type)
+* `.type.isAnymap`: An persisted anymap file
 
 ### Type Grouping
 
@@ -63,7 +66,7 @@ q) .type.ensureSymbol .z.p
 
 ## `.type.ensureString`
 
-Ensures that the function result is a string representation of the input.
+Ensures that the function result is a string representation of the input. Typed lists will have each element comma-separated; generic lists will defer to `.Q.s1` for printing.
 
 ```
 q) .type.ensureString "abc"
@@ -77,7 +80,14 @@ q) .type.ensureString `a
 
 q) .type.ensureString `a`b`c!1 2 3
 "`a`b`c!1 2 3"
+
+q) .type.ensureString 1 2 3
+"1, 2, 3"
+
+q) .type.ensureString (1;`a)
+"(1;`a)"
 ```
+
 ## `.type.ensureHostPortSymbol`
 
 Normalises the integer port into a host/port symbol equivalent.

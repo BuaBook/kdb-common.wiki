@@ -67,6 +67,18 @@ q) .convert.listToString 1 2 3
 "1, 2, 3"
 ```
 
+## `.convert.genericListToString`
+
+A more general version of '.convert.listToString' to ensure all elements of the specified list are string-ed. Each element of the list is `|` separated
+
+```q
+q) .convert.genericListToString `a`b`c
+"a | b | c"
+
+q) .convert.genericListToString (1 2 3; `a`b`c)
+"1, 2, 3 | a, b, c"
+```
+
 ## `.convert.bytesToLong`
 
 Converts bytes into it's equivalent as a long integer. Any byte lists shorter than 8 will be padded appropriately
