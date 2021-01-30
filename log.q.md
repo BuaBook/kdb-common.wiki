@@ -1,6 +1,6 @@
 # Log - Console Logger
 
-This library is inspired by Java's `log4j` and similar logging systems providing a simple console logger with the following features:
+This library is inspired by Java's `slf4j` and similar logging systems providing a simple console logger with the following features:
 
 * Consistent logging information
 * Configurable log level support from TRACE to FATAL
@@ -10,22 +10,36 @@ This library is inspired by Java's `log4j` and similar logging systems providing
   * `syslog` compatible logging
   * JSON logging
 * Custom logging functions
+* slf4j-style parameterised messages
 
 ## Log Format
 
 The library uses a standard logging format for each line that is printed to the terminal:
 
-* UTC date and time (`.z.d` and `.z.t`)
+* Date and time (`.time.today[]` and `.time.nowAsTime[]`)
 * Log level (one of `TRACE`, `DEBUG`, `INFO`, `WARN`, `ERROR`, `FATAL`)
 * Process identifier (`pid-*pid*`)
 * Current user (`.z.u`)
 * Current handle (`.z.w`)
 
-An example informational message
+The log message can be supplied in 2 formats:
 
-```
+* String (`10h`)
+* Generic list (`0h`)
+  * Supports [slf4j-style parameterised logging](http://www.slf4j.org/faq.html#logging_performance) - `{}` to indicate parameters within the log message to replace with the objects
+  * Format: `("string message with the same number of {} as other objects in this list"; object-1; object-2)`
+  * See [Parameterised Logging](#parameterised-logging) below for more detail
+
+An example informational message:
+
+```q
+/ Basic string logging
 q) .log.info "An info message"
 2017.03.06 15:23:41.453 INFO pid-14448 jasra_000 0 An info message
+
+/ Parameterised logging
+q) .log.info ("A random symbol - {}"; rand `4)
+2021.01.30 14:49:35.821 INFO pid-402 jas 0 A random symbol - milg
 ```
 
 ## Changing Log Levels
@@ -68,7 +82,7 @@ q) .log.info "Hi"
 
 q).log.info "Hi"
 2018.08.24 15:36:02.709 INFO pid-87646 jrajasansir 0 Hi
-q) .log.process:`myProcess
+q) .log.process:"myProcess"
 q) .log.info "Hi again"
 2018.08.24 15:36:31.161 INFO myProcess jrajasansir 0 Hi again
 ```
@@ -104,3 +118,16 @@ Logging enabled [ Level: INFO ] [ Current Logger: `.jas.customLogger ]
 q) .log.info "A log message";
 Logging:  INFO A log message
 ```
+
+## Parameterised Logging
+
+The log library supports parameterised logging - whereby the objects to log are only stringified if the log line is actually going to emitted to standard out / standard error.
+
+Following the convention from slf4j, `{}` is used in the string message to signal where the stringified version of the objects should be inserted.
+
+You must ensure that the number of brace pairs matches the number of objects supplied after the string message. The log library does not validate this before attempting to log.
+
+The main advantage of switching to this mechanism is the performance improvement when the specified log level is disabled. 
+
+For example - when logging a table to a disabled log level, the log line is executed ~99% faster than the previous version. More execution comparisons can be found in the original [pull request](https://github.com/BuaBook/kdb-common/pull/51).
+
