@@ -158,3 +158,36 @@ This function checks the specified reference to see if it exists in the process
 ## `.ns.getFunctionArguments`
 
 This function returns the arguments required for the specified function.
+
+## `.ns.deleteReference`
+
+Deletes the specified object reference from its namespace.
+
+Additionally, if the object deleted is the last object in the namespace then the namespace is removed as well recursively up the namespace tree. However the root namespace is never deleted.
+
+```q
+q) .a.b.c:123
+q) .a.b.d:1 2 3!1 2 3
+
+q).a.b
+ | ::
+c| 123
+d| 1 2 3!1 2 3
+
+q) .ns.deleteReference `.a.b.d
+q) .a.b
+ | ::
+c| 123
+
+
+/ Delete empty sub-namespaces recursively when single element deleted
+q) .ns.deleteReference `.a.b.c
+q) .a.b.c.d.e.f:1
+q) .a
+ | ::
+b| ``c!(::;``d!(::;``e!(::;``f!(::;1))))
+
+q).ns.deleteReference `.a.b.c.d.e.f
+q).a
+| ::
+```
