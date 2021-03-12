@@ -56,9 +56,15 @@ q) .ns.isSet `.ref.does.exist
 
 ## `.ns.getFunctionArguments`
 
-This function returns the list of arguments the specified function expects to be executed. The function can be passed by reference or by value.
+This function returns the list of arguments the specified function expects to be executed. The function can be passed by reference or by value. It supports:
 
-Example:
+* lambda (`100h`)
+* unary primitive (`101h`)
+* operator (`102h`)
+* iterator (`103h`)
+* projection (`104h`)
+
+Examples:
 
 ```q
 q) .func.argCount:{[arg1; arg2] arg1 + arg2 }
@@ -66,19 +72,28 @@ q) .func.argCount:{[arg1; arg2] arg1 + arg2 }
 / Pass by reference
 q).ns.getFunctionArguments `.func.argCount
 `arg1`arg2
-
 / Pass by value
 q).ns.getFunctionArguments .func.argCount
 `arg1`arg2
+
+q).ns.getFunctionArguments (::)
+,`x
+q).ns.getFunctionArguments (+)
+`x`y
+q).ns.getFunctionArguments (')
+`x`y
+q).ns.getFunctionArguments {[x;y;z] z }[;1;]
+`x`z
 
 / If reference specified does not exist
 q).ns.getFunctionArguments `.func.noFunction
 'FunctionDoesNotExistException (.func.noFunction)
   [0]  .ns.getFunctionArguments `.func.noFunction
 ```
+
 ## `.ns.protectedExecute`
 
-Performs a protected execution (try/catch) of the specified function reference with the specified arguments.
+Performs a protected execution (try/catch) of the specified function (by value or reference) with the specified arguments.
 
 If the execution is sucessful, the executed function result is returned. If the execution fails, a dictionary is returned:
 
@@ -150,14 +165,6 @@ q) .jas.func:{[x1;x2] x1 + x2 }
 q) .ns.executeFuncWithDict[`.jas.func; enlist[`x1]!enlist 1]
 'MissingFunctionArgumentException (,`x2)
 ```
-
-## `.ns.isSet`
-
-This function checks the specified reference to see if it exists in the process
-
-## `.ns.getFunctionArguments`
-
-This function returns the arguments required for the specified function.
 
 ## `.ns.deleteReference`
 
