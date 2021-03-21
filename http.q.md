@@ -5,9 +5,9 @@ This library provides HTTP GET, POST, PUT and DELETE interfaces with additional 
 * Additional headers can be sent with each request
 * The "User-Agent" header will be sent (if configured), to identify the source process
 * HTTP repsonses are parsed into a dictionary for easier processing of HTTP result
-   * Includes automatically converting JSON responses with `.j.k`
 * Automatically follow redirects
 * Automatic URL encoding of query string fields and values
+* Automatic conversion of responses based on `Content-Type`
 
 The following features present in `.Q.hg` and `.Q.hp` are also supported:
 
@@ -44,6 +44,11 @@ The following configuration is available:
 * `.http.cfg.jsonContentTypes`
     * The list of `Content-Type`s to indicate a JSON repsonse and automatically run the JSON parser (`.j.k`) on it
     * By default this includes `application/json` only
+* `.http.cfg.autoContentTypes`
+    * Dictionary of `Content-Type` values and the function to automatically convert the response
+    * By default this includes `application/json` and `application/kdb-ipc`
+* `.http.cfg.gzipContentEncodings`
+    * List of `Content-Encoding` values that should be treated as GZIP compressed and decompressed if available
 
 ## `.http.send[method; url; body; contentType; headers]`
 
@@ -61,6 +66,8 @@ The following headers are set:
     * If configured with `.http.cfg.sendUserAgent`
 * `Accept-Encoding`
     * If running kdb+ 4.0 or later and GZIP decoding is available
+* `Accept`
+    * If not specified by the caller and `.http.acceptHeader` is non-empty (default is `*/*`)
 
 ## HTTP Response Format
 
@@ -97,4 +104,35 @@ The following status types are returned in the parsed response:
     * `` .http.get["http://httpbin.org/get"; enlist[`$"X-Test-Header"]!enlist "test-value"] ``
 * Query string URL encoding:
     * `.http.get["http://httpbin.org/get?key 1=value 1"; ()!()]`
-    
+
+## kdb+ IPC over HTTP
+
+In order to take advantage of kdb+ IPC over HTTP, a webserver should return the IPC bytes representation of the response along with the content type `application/kdb-ipc`.
+
+The benefits of this are reduced response size, particularly when GZIP compression is not available:
+
+| Response Type | No GZIP Response | GZIP Response |
+| ------------- | ---------------- | ------------- |
+| JSON          | 848,990 bytes    | 125,871 bytes |
+| kdb+ IPC      | 560,235 bytes    | 122,574 bytes |
+
+```q
+/ Webserver
+
+q) .z.ph:{ get 1_ x 0 };
+q) .h.ty[`kdbipc]:"application/kdb-ipc";
+
+q) tbl:update time:.z.p + 100 from flip `sym`price`volume!100?/:(`3; 10f; 100000j);
+q) .http.asIpc: { :.h.hnz["200 OK"; 0b; `kdbipc; raze string -18!tbl] };
+q) .http.asJson:{ :.h.hnz["200 OK"; 0b; `json; .j.j tbl] };
+
+/ Client
+
+q).http.get["http://localhost:12345/#.http.asIpc[]"; ()!()]`body
+...
+sym price     volume time
+--------------------------------------------------
+mil 0.6165008 12378  2021.03.21D10:19:20.121358100
+igf 2.85799   63682  2021.03.21D10:19:20.121358100
+...
+```
