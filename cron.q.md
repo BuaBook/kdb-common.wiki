@@ -1,12 +1,19 @@
 # Job Scheduler
 
-This library provides [cron](https://en.wikipedia.org/wiki/Cron)-like functionality within a specific kdb process. Functions can be executed in one of the following modes:
+This library provides [cron](https://en.wikipedia.org/wiki/Cron)-like functionality within a specific kdb process.
+
+Functions can be executed in one of the following modes:
 
 * Execute once at a specific time
 * Execute repeatedly every interval forever
 * Execute repeatedly every interval until a specified time
 
 The library uses the built in `.z.ts` timer functionality to work.
+
+Two modes of operation are provides:
+
+* 'Ticking' mode (default) - the timer is set to fire at a regular interval, checking for any jobs that should now be executed
+* 'Tickless' mode - the timer is set to fire at the next interval when we need to run a job ([NO_HZ kernel inspiration](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Documentation/timers/no_hz.rst))
 
 ## Adding Jobs
 
@@ -18,7 +25,10 @@ The functions to add a job are listed below. All return the cron job ID for refe
 * `.cron.addRepeatForeverJob`: Run the specified function from the start time at every interval forever (unless explicitly removed from the cron system)
 * `.cron.addRepeatUntilTimeJob`: Run the specified function from the start time at every interval until the specified end time
 
-Note that repeat intervals are specified as Timespans. The function `.convert.msToTimespan` can be useful if you want to define intervals in milliseconds in your code.
+Notes:
+
+1. Repeat intervals are specified as Timespans. The function `.convert.msToTimespan` can be useful if you want to define intervals in milliseconds in your code
+1. All start and end times are rounded to milliseconds (as the maximum timer resolution is 1 ms) via `.time.roundTimestampToMs`
 
 ## Checking Defined Jobs
 
@@ -48,13 +58,48 @@ Cron job failed to execute [ Job ID: 3 ]. Error - type
 Also checking `.cron.status`:
 
 ```q
-q)select from .cron.status where id = 3
-id func       expectedStartTime             startTime                     runTime              success result
--------------------------------------------------------------------------------------------------------------
-3  .jas.error 2017.03.29D13:52:22.647264000 2017.03.29D13:52:22.683061000 0D00:00:00.000000000 0       "type"
-3  .jas.error 2017.03.29D13:52:32.647264000 2017.03.29D13:52:32.683102000 0D00:00:00.000000000 0       "type"
+q)select from .cron.status where id = 2
+q).cron.status
+id func       expectedStartTime             startTime                     runTime              success result                                      ..
+---------------------------------------------------------------------------------------------------------------------------------------------------..
+                                                                                               0       ::                                          ..
+2  .jas.error 2021.05.27D18:23:27.531000000 2021.05.27D18:23:27.600339000 0D00:00:00.000090000 0       `errorMsg`backtrace!("type";"  [4]  .jas.err..
+2  .jas.error 2021.05.27D18:23:37.531000000 2021.05.27D18:23:37.600348000 0D00:00:00.000093000 0       `errorMsg`backtrace!("type";"  [4]  .jas.err..
 ```
 
 ## Cancelling Jobs
 
 If you wish to cancel a job at any point, use `.cron.cancelJob` with the job ID. This will not remove the job from `.cron.jobs` but will update `nextRunTime` so the job never runs.
+
+## Cron Modes
+
+The current cron mode is defined in `.cron.cfg.mode` and be changed at any point with the `.cron.changeMode` option.
+
+In 'tickless' mode, the interval is updated whenever:
+
+* The timer fires
+* A new job is added
+* A job is cancelled
+
+### Cron Modes Examples
+
+When in `ticking` mode, the timer interval is fixed, matching `.cron.cfg.timerInterval`:
+
+```
+q).cron.cfg.mode
+`ticking
+q)\t
+100i
+```
+
+When in `tickless` mode, the timer interval is set to fire when the next function must be executed:
+
+```
+q).cron.cfg.mode
+`tickless
+q)\t
+14999i
+q)Ran @ 2021.05.27D18:19:52.436183000
+2021.05.27 18:19:52.436 TRACE pid-483 jas 0 Tickless cron timer updated [ Next Run: 0D00:00:15.000000000 (15000 ms) ]
+```
+
