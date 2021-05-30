@@ -24,6 +24,7 @@ There are 4 standard HTTP method functions:
 * `.http.post[url; body; contentType; headers]`
 * `.http.put[url; body; contentType; headers]`
 * `.http.delete[url; body; contentType; headers]`
+* `.http.patch[url; body; contentType; headers]`
 
 NOTE: All of these functions send the header `Connection: close`.
 
