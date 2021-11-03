@@ -9,6 +9,7 @@ All the libraries included are used within our primary kdb+ application which su
 The libraries included are:
 
 * [cargs.q](https://github.com/BuaBook/kdb-common/wiki/cargs.q): Enhanced command-line argument parser
+* [compress.q](https://github.com/BuaBook/kdb-common/wiki/compress.q): On-disk compression helpers
 * [convert.q](https://github.com/BuaBook/kdb-common/wiki/convert.q): Type conversion functions
 * [cron.q](https://github.com/BuaBook/kdb-common/wiki/cron.q): Timer job scheduler
 * [csv.q](https://github.com/BuaBook/kdb-common/wiki/csv.q): CSV file reader and writer
@@ -22,6 +23,7 @@ The libraries included are:
 * [mail.q](https://github.com/BuaBook/kdb-common/wiki/mail.q): Sending e-mail via `mailx` / `mutt`
 * [ns.q](https://github.com/BuaBook/kdb-common/wiki/ns.q): Namespace and meta functionality
 * [os.q](https://github.com/BuaBook/kdb-common/wiki/os.q): Operating system abstraction library
+* [rand.q](https://github.com/BuaBook/kdb-common/wiki/rand.q): Random data generator
 * [require.q](https://github.com/BuaBook/kdb-common/wiki/require.q): A dynamic code loading library
 * [slack.q](https://github.com/BuaBook/kdb-common/wiki/slack.q): Send messages to Slack via WebHook
 * [so.q](https://github.com/BuaBook/kdb-common/wiki/so.q): Shared object / DLL function manager

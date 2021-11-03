@@ -33,7 +33,7 @@ These functions provide type checking across a number of different kdb types:
 ### Tables
 
 * `.type.isKeyedTable`: Any table with one or more keys
-* `.type.isSplayedTable`: A table that is splayed on disk
+* `.type.isSplayedTable`: A table that is splayed on disk (can check a folder path)
 * `.type.isPartedTable`: A table that is partitioned on disk
 * `.type.isEnumeratedTable`: A table that has one or more enumerated columns
 

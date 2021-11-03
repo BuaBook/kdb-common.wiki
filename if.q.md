@@ -30,12 +30,12 @@ The default interfaces that are defined by `require.q` on initialisation are:
 
 | Library | Interface Function | Implementation Function |
 | ------- | ------------------ | ----------------------- |
-| log     | `.log.if.trace`    | `-1`                    |
-|         | `.log.if.debug`    | `-1`                    |
-|         | `.log.if.info`     | `-1`                    |
-|         | `.log.if.warn`     | `-1`                    |
-|         | `.log.if.error`    | `-2`                    |
-|         | `.log.if.fatal`    | `-2`                    |
+| log     | `.log.if.trace`    | `.require.i.log`        |
+|         | `.log.if.debug`    | `.require.i.log`        |
+|         | `.log.if.info`     | `.require.i.log`        |
+|         | `.log.if.warn`     | `.require.i.log`        |
+|         | `.log.if.error`    | `.require.i.logE`       |
+|         | `.log.if.fatal`    | `.require.i.logE`       |
 
 ## Examples
 
@@ -54,14 +54,14 @@ Binding implementations to library interfaces [ Library: log ] [ Interfaces: 6 ]
 
 q) .if.cfg.interfaces
 lib ifFunc       | implFunc
------------------| --------
+-----------------| ----------------
                  | ::
-log .log.if.trace| { -1 x }
-log .log.if.debug| { -1 x }
-log .log.if.info | { -1 x }
-log .log.if.warn | { -1 x }
-log .log.if.error| { -2 x }
-log .log.if.fatal| { -2 x }
+log .log.if.trace| `.require.i.log
+log .log.if.debug| `.require.i.log
+log .log.if.info | `.require.i.log
+log .log.if.warn | `.require.i.log
+log .log.if.error| `.require.i.logE
+log .log.if.fatal| `.require.i.logE
 ```
 
 ### Library Provided Override of Existing Interface

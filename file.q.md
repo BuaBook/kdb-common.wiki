@@ -77,3 +77,45 @@ Running system command: "echo %cd%"
 ## `.file.isCompressed`
 
 This function returns true if the specified file has been compressed by kdb+ native compression.
+
+## `.file.replace[source; target]`
+
+Replaces the target specified file or folder with the specified source. For files this is equivalent to a move, but for folders, it will delete the target folder before moving.
+
+### Example
+
+```q
+q) .file.ls `:/tmp/hdb
+`s#`2021.01.23`2021.01.24`2021.10.28`2021.10.29`2021.10.31`sym
+
+q) .file.replace[`:/tmp/hdb/2021.10.31; `:/tmp/hdb/2021.10.29]
+2021.11.02 13:12:35.234 DEBUG pid-516 jas 0 [./src/util.q:.util.system(20):1] Running system command: "rm -rvf /tmp/hdb/2021.10.29"
+2021.11.02 13:12:35.249 DEBUG pid-516 jas 0 [./src/util.q:.util.system(20):1] Running system command: "mv /tmp/hdb/2021.10.31 /tmp/hdb/2021.10.29"
+
+q) .file.ls `:/tmp/hdb
+`s#`2021.01.23`2021.01.24`2021.10.28`2021.10.29`sym
+```
+
+## `.file.kdb.getLength`
+
+An optiimised on-disk element length function. Instead of having to read the full file (e.g. `count get x`), only the first 16 bytes (or compression map and first chunk if a compressed file) need to be read. This results in ~99% performance improvement with large files.
+
+This method currently only works for single-typed lists (excluding [new format GUID lists](https://code.kx.com/q/releases/ChangesIn3.6/#guid-hashing)). For any other types, the function will fallback to the `count get x`.
+
+See the [original pull request](https://github.com/BuaBook/kdb-common/pull/61) for full performance comparisons.
+
+## `.file.hdb.qPar[hdbRoot; partVal]`
+
+Wrapper for `.Q.par` that converts any relative paths in `par.txt` to absolute paths and doesn't require specifying a table argument.
+
+```q
+q) read0 `$":/tmp/hdb-par/par.txt"
+"./P1"
+"./P2"
+
+q) .Q.par[`$":/tmp/hdb-par"; .z.d; `]
+`:./P1/2021.11.02/
+
+q) .file.hdb.qPar[`$":/tmp/hdb-par"; .z.d]
+`:/tmp/hdb-par/./P1/2021.11.02/
+```

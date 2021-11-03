@@ -128,3 +128,10 @@ The following exceptions can be thrown when using the Require library:
 * `LibraryInitFailedException` : If a initialisation function exists for the library and it does not execute successfully
 * `UnknownLibraryException` : If you attempt to initialise a library that has not been loaded by Require
 
+### Default Logging 
+
+The Require library provides very basic logging for the `.log.if` interfaces that all libraries within kdb-common use to print information.
+
+These are defined by `.require.i.log` (prints to standard out) and `.require.i.logE` (prints to standard error).
+
+These logging functions also support slf4j-style parameterised logging (as does the full [logging](log.q.md) library) which can be accessed for other use via `.require.i.parameterisedLog`.
