@@ -36,7 +36,10 @@ The libraries included are:
 
 ## Require Library Recommended
 
-It is recommended that you use the Require library to load other libraries into a kdb+ process. To add Require into your process initialisation, please follow the [initialisation section on the wiki](https://github.com/BuaBook/kdb-common/wiki/require.q#initialising-require).
+It is recommended that you use the Require library to load other libraries into a kdb+ process. There are 2 options to use `require.q`:
+
+1. Use [boot.q](https://github.com/BuaBook/kdb-common/wiki/boot.q) as the initialisation script to a kdb+ process
+1. [Initialise require.q manually](https://github.com/BuaBook/kdb-common/wiki/require.q#initialising-require)
 
 If you choose not to use `require.q`, your dependency manager should implement:
 

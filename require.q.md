@@ -44,6 +44,8 @@ q) .require.location.root
 
 By calling `.require.init` with a single folder-path argument, it will use the specified folder as the root folder and scan for all files underneath this folder.
 
+**NOTE**: It is recommended to pass an absoluate path to `.require.init` to allow it to continue working even if the process working directory is later changed (e.g. `system "l"`).
+
 ```bash
 > rlwrap $QHOME/l64/q /home/jas/git/kdb-common/src/require.q
 ```
