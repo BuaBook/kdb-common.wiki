@@ -70,6 +70,15 @@ The following headers are set:
 * `Accept`
     * If not specified by the caller and `.http.acceptHeader` is non-empty (default is `*/*`)
 
+## `.http.status`
+
+This dictionary provides English descriptions of all of the HTTP status codes as defined by [https://httpstatuses.com/](https://httpstatuses.com/).
+
+```q
+q) .http.status 418
+"I'm a teapot"
+```
+
 ## HTTP Response Format
 
 Using the main HTTP functions, `.http.send` or using `.http.i.parseResponse` will return a parsed version of the HTTP response in dictionary format.
