@@ -96,13 +96,23 @@ q) .file.ls `:/tmp/hdb
 `s#`2021.01.23`2021.01.24`2021.10.28`2021.10.29`sym
 ```
 
+## `.file.kdb.getType`
+
+An optimised type function for on-disk kdb files. Instead of having to read the full file (e.g. `type get x`), only the first 4096 bytes (or the compression map and first chunk if a compressed file, transparently handled by `read1`) need to be read from disk. This results in a ~99% performance improvement with large files.
+
+**NOTE**: For splayed tables, `type each .Q.V splay` provides equivalent performance to this function.
+
+See the [original pull request](https://github.com/BuaBook/kdb-common/pull/65) for performance comparisons.
+
 ## `.file.kdb.getLength`
 
 An optiimised on-disk element length function. Instead of having to read the full file (e.g. `count get x`), only the first 16 bytes (or compression map and first chunk if a compressed file) need to be read. This results in ~99% performance improvement with large files.
 
-This method currently only works for single-typed lists (excluding [new format GUID lists](https://code.kx.com/q/releases/ChangesIn3.6/#guid-hashing)). For any other types, the function will fallback to the `count get x`.
+**NOTE**: For splayed tables, `count  each .Q.V splay` provides equivalent performance to this function.
 
-See the [original pull request](https://github.com/BuaBook/kdb-common/pull/61) for full performance comparisons.
+This method works for almost all on-disk file types (including [new-format lists](https://code.kx.com/q/releases/ChangesIn3.6/#guid-hashing)). For unsupported files, the function will fallback to `count get x`.
+
+See [this pull request](https://github.com/BuaBook/kdb-common/pull/65) for performance comparisons.
 
 ## `.file.hdb.qPar[hdbRoot; partVal]`
 
