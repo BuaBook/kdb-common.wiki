@@ -18,7 +18,7 @@ The following features present in `.Q.hg` and `.Q.hp` are also supported:
 
 The WebSocket client library [wsc.q](wsc.q.md) is built on top of the internal functions within this library.
 
-There are 4 standard HTTP method functions:
+There are 5 standard HTTP method functions:
 
 * `.http.get[url; headers]`
 * `.http.post[url; body; contentType; headers]`
