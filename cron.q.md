@@ -29,6 +29,8 @@ Notes:
 
 1. Repeat intervals are specified as Timespans. The function `.convert.msToTimespan` can be useful if you want to define intervals in milliseconds in your code
 1. All start and end times are rounded to milliseconds (as the maximum timer resolution is 1 ms) via `.time.roundTimestampToMs`
+1. Start times that occur before 'now' will be rejected by default and an exception throw
+    * See `.cron.cfg.historicalStartTimes`
 
 ## Checking Defined Jobs
 
@@ -71,7 +73,9 @@ id func       expectedStartTime             startTime                     runTim
 
 If you wish to cancel a job at any point, use `.cron.cancelJob` with the job ID. This will not remove the job from `.cron.jobs` but will update `nextRunTime` so the job never runs.
 
-## Cron Modes
+## Configuration
+
+### Cron Modes
 
 The current cron mode is defined in `.cron.cfg.mode` and be changed at any point with the `.cron.changeMode` option.
 
@@ -81,7 +85,7 @@ In 'tickless' mode, the interval is updated whenever:
 * A new job is added
 * A job is cancelled
 
-### Cron Modes Examples
+#### Cron Modes Examples
 
 When in `ticking` mode, the timer interval is fixed, matching `.cron.cfg.timerInterval`:
 
@@ -103,3 +107,14 @@ q)Ran @ 2021.05.27D18:19:52.436183000
 2021.05.27 18:19:52.436 TRACE pid-483 jas 0 Tickless cron timer updated [ Next Run: 0D00:00:15.000000000 (15000 ms) ]
 ```
 
+### Historical Start Times
+
+When a new cron job is added, if the behaviour of the library when the start time specified occurs before 'now' can be configured with `.cron.cfg.historicalStartTimes`.
+
+There are 3 options:
+
+* `disallowed` (default): If the specified start time is before 'now' a `InvalidCronJobTimeException` will be thrown
+* `allowed`: Any specified start time is accepted
+* `setAsNow`: Any time earlier than 'now' will have their time changed to be 'now'
+
+Note that adding a job with a start time before 'now' and using either `allowed` or `setAsNow` will cause the job to execute immediately on the next main loop iteration.
