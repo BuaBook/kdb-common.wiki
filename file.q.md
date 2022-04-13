@@ -96,23 +96,37 @@ q) .file.ls `:/tmp/hdb
 `s#`2021.01.23`2021.01.24`2021.10.28`2021.10.29`sym
 ```
 
-## `.file.kdb.getType`
+## `.file.kdb.getType` / `.file.kdb.getLength` / `.file.kdb.getAttribute`
 
-An optimised type function for on-disk kdb files. Instead of having to read the full file (e.g. `type get x`), only the first 4096 bytes (or the compression map and first chunk if a compressed file, transparently handled by `read1`) need to be read from disk. This results in a ~99% performance improvement with large files.
+Optimised functions for on-disk kdb files. Instead of having to read the full file, only the first 4096 bytes (or the compression map and first chunk if a compressed file, transparently handled by `read1`) need to be read from disk.
 
-**NOTE**: For splayed tables, `type each .Q.V splay` provides equivalent performance to this function.
+This results in a ~99% performance improvement with large files.
+
+| Optimised Function        | Equivalent To |
+| ------------------------- | ------------- |
+| `.file.kdb.getType`       | `type get x`  |
+| `.file.kdb.getLength`     | `count get x` |
+| `.file.kdb.getAttributes` | `attr get x`  |
+
+**NOTE**: For splayed tables, `func each .Q.V splay` provides equivalent performance to this function.
+
+`.file.kdb.getLength` works for almost all on-disk file types (including [new-format lists](https://code.kx.com/q/releases/ChangesIn3.6/#guid-hashing)). For unsupported files, the function will fallback to `count get x`.
 
 See the [original pull request](https://github.com/BuaBook/kdb-common/pull/65) for performance comparisons.
 
-## `.file.kdb.getLength`
+## `.file.kdb.getSummary`
 
-An optiimised on-disk element length function. Instead of having to read the full file (e.g. `count get x`), only the first 16 bytes (or compression map and first chunk if a compressed file) need to be read. This results in ~99% performance improvement with large files.
+Provides a dictionary of the other `.file.kdb.get*` functions documented above in a single call.
 
-**NOTE**: For splayed tables, `count  each .Q.V splay` provides equivalent performance to this function.
+```q
+q) set[`:/tmp/list; `s#til 1000]
+`:/tmp/list
 
-This method works for almost all on-disk file types (including [new-format lists](https://code.kx.com/q/releases/ChangesIn3.6/#guid-hashing)). For unsupported files, the function will fallback to `count get x`.
-
-See [this pull request](https://github.com/BuaBook/kdb-common/pull/65) for performance comparisons.
+q) .file.kdb.getSummary `:/tmp/list
+type     | 7h
+attribute| `s
+length   | 1000
+```
 
 ## `.file.hdb.qPar[hdbRoot; partVal]`
 
