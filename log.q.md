@@ -128,39 +128,6 @@ q) .log.info "Hi again"
 2018.08.24 15:36:31.161 INFO myProcess jrajasansir 0 Hi again
 ```
 
-## Adding Your Own Logger
-
-To add your own logger, you must modify the dictionary `.log.cfg.loggers`:
-
-1. The key of the dictonary is a symbol reference to the logging function to use
-2. The value of the dictionary is a function that determines when the function should be used
-
-NOTE: That the first function that returns true will be the logger selected.
-
-The logging function defined must accept the following 3 arguments:
-
-* `formatter`: Function that formats the log line and provides a list of string elements ready for printing
-* `fd`: The file descriptor to output the log line
-* `lvl`: The log level of the current message as a symbol (e.g. `` `INFO``)
-* `message`: The log message as a string
-
-Once the configuration dictionary has been modifed, call `.log.setLogger`.
-
-### Example
-
-```
-/ Ignore the formatter
-q) .jas.customLogger:{[formatter; fd; lvl; message] -1 " " sv ("Logging: ";string lvl;message) };
-
-/ Make .jas.customLogger the first entry in the config dictionary and always be used
-q) .log.cfg.loggers:(enlist[`.jas.customLogger]!enlist { 1b }),.log.cfg.loggers;
-q) .log.setLogger[];
-
-Logging enabled [ Level: INFO ] [ Current Logger: `.jas.customLogger ]
-
-q) .log.info "A log message";
-Logging:  INFO A log message
-```
 
 ## Parameterised Logging
 
@@ -215,3 +182,57 @@ Example:
 2021.02.21 21:16:32.778 INFO  pid-412 jas 0 [./src/require.q:.require.i.load(110):1] Loading library: slack
 2021.02.21 21:16:32.778 INFO  pid-412 jas 0 [./src/require.q:.require.i.load@(120):1] Loading ./src/slack.q
 ```
+
+## Adding Your Own Logger
+
+To add your own logger, you must modify the dictionary `.log.cfg.loggers`:
+
+1. The key of the dictonary is a symbol reference to the logging function to use
+2. The value of the dictionary is a function that determines when the function should be used
+
+NOTE: That the first function that returns true will be the logger selected.
+
+The logging function defined must accept the following 3 arguments:
+
+* `formatter`: Function that formats the log line and provides a list of string elements ready for printing
+* `fd`: The file descriptor to output the log line
+* `lvl`: The log level of the current message as a symbol (e.g. `` `INFO``)
+* `message`: The log message as a string
+
+Once the configuration dictionary has been modifed, call `.log.setLogger`.
+
+### Example
+
+```
+/ Ignore the formatter
+q) .jas.customLogger:{[formatter; fd; lvl; message] -1 " " sv ("Logging: ";string lvl;message) };
+
+/ Make .jas.customLogger the first entry in the config dictionary and always be used
+q) .log.cfg.loggers:(enlist[`.jas.customLogger]!enlist { 1b }),.log.cfg.loggers;
+q) .log.setLogger[];
+
+Logging enabled [ Level: INFO ] [ Current Logger: `.jas.customLogger ]
+
+q) .log.info "A log message";
+Logging:  INFO A log message
+```
+
+## Adding Your Own Formatter
+
+The formatter - which takes the log level and raw message and returns a list of strings - can be customised via `.log.cfg.formatters`.
+
+There are 2 formatter types:
+
+* `default`: Used in most cases
+* `pattern`: Used when a logging format pattern has been specified in `.log.cfg.format`
+
+Note that the parameterised logging format (`{}`) is implemented in the default formatters and should be copied in any custom formatters.
+
+### Example
+
+```q
+q) .require.libNoInit`log
+/ Cheating for {} support
+q) .jas.customFormatter:{[lvl; message] (lvl; .Q.s1 message) };
+q) .log.cfg.formatters[`default]:`.jas.customFormatter
+q) .require.lib`log
