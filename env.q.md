@@ -50,3 +50,23 @@ q) .env.get`LD_PRELOAD
 'EnvironmentVariableNotDefinedException
   [0]  .env.get`LD_PRELOAD
 ```
+
+## `.env.which[cmd]`
+
+Searches for the specified command in the `$PATH` environment variable and returns the first match. This provides equivalent functionality to the Linux `which` command.
+
+```q
+q).env.which`ls
+`:/bin/ls
+q)system "which ls"
+"/bin/ls"
+
+/ Exception if command not found
+q).env.which`something
+'CommandNotFoundException
+  [0]  .env.which `something
+       ^
+q)system "which something"
+'os
+  [1]  \which something
+```
