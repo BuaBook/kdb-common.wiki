@@ -2,7 +2,17 @@
 
 This library provides connection management and tracking when communicating with other kdb+ processes.
 
-Note that this library uses the `.log.debug|info|warn|error` log functions. For improved log information and to suppress debug logging from the console, you can use the [log](https://github.com/BuaBook/kdb-common/wiki/log.q) library.
+## `.ipc.connect` / `.ipc.connectWait` / `.ipc.connectWithTimeout`
+
+This functions accept a 'host/port' type target and attempts to connect with varying connection timeouts:
+
+* `.ipc.connect`: Will use a connection timeout of `.ipc.cfg.defaultConnectTimeout` (5 seconds by default)
+* `.ipc.connectWait`: Will wait indefinitely
+* `.ipc.connectWithTimeout`: Will wait the specified number of milliseconds
+
+## `.ipc.connectWithHp`
+
+This function accepts a separate 'host' and 'port' argument and builds the 'host/port' type before calling `.ipc.connect`.
 
 ## Outbound Connection Tracking
 
@@ -53,3 +63,7 @@ q) .ipc.inbound
 handle| sourceIp user connectTime
 ------| -------------------------
 ```
+
+By default, if a password is specified in the host/port, the password component will be switched to asterisks for logging and for adding into `.ipc.outbound`.
+
+This behaviour can be changed via `.ipc.cfg.logPasswordsDuringConnect`.
