@@ -67,3 +67,42 @@ handle| sourceIp user connectTime
 By default, if a password is specified in the host/port, the password component will be switched to asterisks for logging and for adding into `.ipc.outbound`.
 
 This behaviour can be changed via `.ipc.cfg.logPasswordsDuringConnect`.
+
+## Unix Domain Sockets
+
+All the `.ipc.connect*` functions support the Unix Domain Socket format (`:unix://*port*`) but they do not check if the Operating System supports them before calling `hopen`.
+
+As of *kdb-common-1.4.0-2022.06.29*, all 'localhost' connections will be automatically converted from TCP/IP to Unix Domain Sockets on supported Operating Systems. This is configured via `.ipc.cfg.forceUnixDomainSocketsForLocalhost`.
+
+The following addresses are defined as 'localhost' (in `.ipc.localhostAddresses`):
+
+* `localhost`
+* `127.0.0.1`
+
+The following are evaluated during library initialisation:
+
+* `.z.h`
+* `.Q.host .z.a`
+* `.convert.ipOctalToSymbol .z.a`
+* `.convert.ipOctalToSymbol .Q.addr .z.h`
+
+Any calls with a target whose hostname matches one of these will be automatically converted to Unix Domain Socket before the `hopen` call.
+
+### Example
+
+```q
+q).ipc.connect each (12346; `::12346; `:127.0.0.1:12346; `:localhost:12346)
+2022.06.29 17:15:23.489 DEBUG pid-343 jas 0 Host/port translated to Unix Domain Socket [ Original: ::12346 ] [ Now: :unix://12346 ]
+2022.06.29 17:15:23.489 INFO  pid-343 jas 0 Attempting to connect to :unix://12346 (timeout 5000 ms)
+2022.06.29 17:15:23.489 INFO  pid-343 jas 0 Successfully connected to :unix://12346 on handle 6
+2022.06.29 17:15:23.489 DEBUG pid-343 jas 0 Host/port translated to Unix Domain Socket [ Original: ::12346 ] [ Now: :unix://12346 ]
+2022.06.29 17:15:23.489 INFO  pid-343 jas 0 Attempting to connect to :unix://12346 (timeout 5000 ms)
+2022.06.29 17:15:23.489 INFO  pid-343 jas 0 Successfully connected to :unix://12346 on handle 7
+2022.06.29 17:15:23.489 DEBUG pid-343 jas 0 Host/port translated to Unix Domain Socket [ Original: :127.0.0.1:12346 ] [ Now: :unix://12346 ]
+2022.06.29 17:15:23.489 INFO  pid-343 jas 0 Attempting to connect to :unix://12346 (timeout 5000 ms)
+2022.06.29 17:15:23.490 INFO  pid-343 jas 0 Successfully connected to :unix://12346 on handle 8
+2022.06.29 17:15:23.490 DEBUG pid-343 jas 0 Host/port translated to Unix Domain Socket [ Original: :localhost:12346 ] [ Now: :unix://12346 ]
+2022.06.29 17:15:23.490 INFO  pid-343 jas 0 Attempting to connect to :unix://12346 (timeout 5000 ms)
+2022.06.29 17:15:23.490 INFO  pid-343 jas 0 Successfully connected to :unix://12346 on handle 9
+6 7 8 9i
+```
