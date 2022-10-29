@@ -198,3 +198,19 @@ q).ns.deleteReference `.a.b.c.d.e.f
 q).a
 | ::
 ```
+
+## `.ns.getFunctionCaller`
+
+Provides a symbol reference to the function that called the function that calls this function.
+
+```q
+q) .jas.callee:{ .log.info (".jas.callee was called by {} with arg {}"; .ns.getFunctionCaller[]; x); }
+q) .jas.caller:{ .jas.callee 123 }
+2022.10.29 09:09:18.882 INFO  pid-2306 jas 0 .jas.callee was called by .jas.caller with arg 123
+
+// Supports parent anonymous functions and calling from the q prompt directly
+q) .jas.callee[]
+2022.10.29 09:12:37.510 INFO  pid-2687 jas 0 .jas.callee was called by q-prompt with arg ::
+q) { .jas.callee[] } []
+2022.10.29 09:12:42.432 INFO  pid-2687 jas 0 .jas.callee was called by anon-func with arg ::
+```
