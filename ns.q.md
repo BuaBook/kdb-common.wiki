@@ -69,10 +69,10 @@ Examples:
 ```q
 q) .func.argCount:{[arg1; arg2] arg1 + arg2 }
 
-/ Pass by reference
+// Pass by reference
 q).ns.getFunctionArguments `.func.argCount
 `arg1`arg2
-/ Pass by value
+// Pass by value
 q).ns.getFunctionArguments .func.argCount
 `arg1`arg2
 
@@ -85,7 +85,7 @@ q).ns.getFunctionArguments (')
 q).ns.getFunctionArguments {[x;y;z] z }[;1;]
 `x`z
 
-/ If reference specified does not exist
+// If reference specified does not exist
 q).ns.getFunctionArguments `.func.noFunction
 'FunctionDoesNotExistException (.func.noFunction)
   [0]  .ns.getFunctionArguments `.func.noFunction
@@ -109,17 +109,17 @@ Example:
 ```q
 q) .pe.example:{[x;y] x+y}
 
-/ OK execution returns result
+// OK execution returns result
 q).ns.protectedExecute[`.pe.example; 1 2]
 3
 
-/ Failed execution returns error dictionary
+// Failed execution returns error dictionary
 q).ns.protectedExecute[`.pe.example; (1;`a)]
 isError  | `PROT_EXEC_FAILED
-backtrace| "  [2]  .pe.example:{[x;y] x+y}\n                           ^\n  [..
+backtrace| "  [2]  .pe.example:{[x;y] x+y}\n                           ^\n  [.."
 errorMsg | "type"
 
-/ 'backtrace' can be printed for additional detail
+// 'backtrace' can be printed for additional detail
 q)-1 .ns.protectedExecute[`.pe.example; (1;`a)]`backtrace
   [2]  .pe.example:{[x;y] x+y}
                            ^
@@ -187,7 +187,7 @@ q) .a.b
 c| 123
 
 
-/ Delete empty sub-namespaces recursively when single element deleted
+// Delete empty sub-namespaces recursively when single element deleted
 q) .ns.deleteReference `.a.b.c
 q) .a.b.c.d.e.f:1
 q) .a
