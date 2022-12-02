@@ -55,3 +55,32 @@ time                          sym  price    vol
 2021.05.03D00:27:14.582403328 kdjb 848.1567 323212
 2012.05.07D06:42:44.194943040 eegn 389.056  710722
 ```
+
+### `.rand.dr.getBytes[bNum]`
+
+Provides access to a random number of bytes from `/dev/random`.
+
+```q
+q) .rand.dr.getBytes 10
+0x0e6148c8eae376a1d908
+```
+
+By default, a handle to `/dev/random` is opened and closed for every read. If reading data frequently, set `.rand.cfg.keepDevRandomOpen:1b`.
+
+### `.rand.dr.short` / `.rand.dr.int` / `.rand.dr.long` / `.rand.dr.guid`
+
+Random object generators based on data read from `/dev/random`.
+
+```q
+q) .rand.dr.short[]
+-17717h
+
+q) .rand.dr.int[]
+977804865i
+
+q) .rand.dr.long[]
+5598617476672869545
+
+q) .rand.dr.guid[]
+7c6ee1e6-4e39-6940-9319-a167f7c8fbf5
+```
