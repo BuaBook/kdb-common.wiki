@@ -69,6 +69,7 @@ Compresses a splayed table.
     * `inplace`: If true, `targetSplayPath` can be the same as `sourceSplayPath` (default is `false`)
     * `parallel`: Compress columns within the splay in parallel if none of the columns have `copy` write mode (default is `true`)
     * `dryrun`: If true don't actually run the compression, just return the table result of what would be done. Note the `dryrun` column in the result table will be true in this case (default is `false`)
+    * `gc`: If true, perform a Garbage Collection after compression (default is `false`)
 
 The function doesn't always compress every column in the splay. It will return a table information describing the operation that was performed; `writeMode` provides the detail to what was performed and why:
 
@@ -125,6 +126,7 @@ Compresses multiple splayed tables within a HDB partition
     * `tgtParTxt`: If true, any `par.txt` in `targetRoot` will be used to write the specified partition (default is `true`)
     * `parallel`: Compress columns within the splay in parallel if none of the columns have `copy` write mode (default is `true`)
     * `dryrun`: If true don't actually run the compression, just return the table result of what would be done. Note the `dryrun` column in the result table will be true in this case (default is `false`)
+    * `gc`: If true, perform a Garbage Collection after compression (default is `false`)
 
 NOTE: There is no interaction with the `sym` file in the source or target HDBs with this function. It is expected that the `sym` file is shared across both the source and target.
 
