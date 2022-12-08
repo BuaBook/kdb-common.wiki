@@ -127,7 +127,9 @@ The following exceptions can be thrown when using the Require library:
 
 * `LibraryDoesNotExistException` : If there are no files that match the library requested
 * `LibraryLoadException` : If any of the matched files fail to load into the process
+  * A back trace will be printed if running kdb+ 3.5 or later
 * `LibraryInitFailedException` : If a initialisation function exists for the library and it does not execute successfully
+  * A back trace will be printed if running kdb+ 3.5 or later
 * `UnknownLibraryException` : If you attempt to initialise a library that has not been loaded by Require
 
 ### Default Logging 
