@@ -128,6 +128,18 @@ attribute| `s
 length   | 1000
 ```
 
+## `.file.kdb.getSymEnumerationTarget`
+
+Provides an optimised equivalent of (`key get x`) to get the enumeration target of enumerated symbol lists
+
+```q
+q)get `:/tmp/hdb/2023.02.15/tbl/sym
+`sym_custom!0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 4..
+
+q).file.kdb.getSymEnumerationTarget `:/tmp/hdb/2023.02.15/tbl/sym
+`sym_custom
+```
+
 ## `.file.hdb.qPar[hdbRoot; partVal]`
 
 Wrapper for `.Q.par` that converts any relative paths in `par.txt` to absolute paths and doesn't require specifying a table argument.
