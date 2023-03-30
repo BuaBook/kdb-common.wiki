@@ -32,6 +32,34 @@ Notes:
 1. Start times that occur before 'now' will be rejected by default and an exception throw
     * See `.cron.cfg.historicalStartTimes`
 
+### Preventing Duplicate Scheduling of the Same Function and Arguments
+
+As of _kdb-common-1.5.0-2023.03.30_ 2 additional functions have been added:
+
+* `.cron.addUniqueRepeatForeverJob`
+* `.cron.addUniqueRepeatUntilTimeJob`
+
+These functions protect the same function and argument combination being scheduled again when an active job for this combination already exists.
+
+Example:
+
+```q
+/ Add a repeating job for '.jas.run[]'
+q) .cron.addUniqueRepeatUntilTimeJob[`.jas.run; ::; 2023.03.30+21:33; 2023.03.30+21:34; 0D00:00:10]
+2
+
+/ While job is active, cannot schedule it again
+q).cron.addUniqueRepeatUntilTimeJob[`.jas.run; ::; 2023.03.30+20:34; 2023.03.30+20:35; 0D00:00:10]
+2023.03.30 20:33:26.103 INFO  pid-593 jas 0 [/home/jas/git/kdb-common/src/cron.q:.cron.addUniqueRepeatUntilTimeJob(231):4] Cron job with matching function and arguments is active. Not adding job [ Function: .jas.run ] [ Arguments: :: ]
+2
+
+/ Once job has finished, it can be scheduled again
+2023.03.30 20:35:00.008 INFO  pid-593 jas 0 [/home/jas/git/kdb-common/src/cron.q:.cron.i.runRepeat(289):13] Job has reached 'end time'. Will not schedule again [ Job: 3 ]
+
+q).cron.addUniqueRepeatUntilTimeJob[`.jas.run; ::; 2023.03.30+20:35:10; 2023.03.30+20:36; 0D00:00:10]
+4
+```
+
 ## Checking Defined Jobs
 
 All the jobs added to the cron system are stored within `.cron.jobs`. By default when the cron system is initialised, a default status clear job is added to run once per day.
