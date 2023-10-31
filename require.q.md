@@ -79,9 +79,15 @@ Notes:
 
 ## Loading and Initialising Libraries
 
-Once Require is loaded and initialised, you can then use `.require.lib` to load any other library. This function will search for a library with the specified name and load all matching files into the current process. If there is a function `*lib*.init`, it will be executed with no arguments after all files are loaded.
+Once Require is loaded and initialised, you can then use `.require.lib` to load any other library. This function will search for a library with the specified name and load all matching files into the current process. If there is a function `*lib*.init`, it will be executed with a single dictionary argument after all the files are loaded.
 
 If you need to perform some other set up or configuration after the files are loaded but before the initialisation function is run, you should use `.require.libNoInit` to load the library, run you custom code and then run `.require.lib` to initialise it.
+
+### Initialisation Function Argument
+
+If the function `*lib*.init` exists, it is called with a single dictionary argument. The dictionary contains the following keys:
+
+* `reinit`: Boolean set to false on first initialisation (via `.require.lib` or `.require.libForce`) or true if re-initialised via `.require.libForce`
 
 ### Defining Dependencies
 
@@ -111,14 +117,40 @@ The Require library keeps track of all libraries that are loaded (and initialise
 The table `.require.loadedLibs` provides this detail:
 
 ```
-q) .require.lib`ns
-...
 q) .require.loadedLibs
-lib    | loaded loadedTime                    inited initedTime                    files
--------| -------------------------------------------------------------------------------------------------------------------------
-require| 1      2017.03.28D11:02:03.627790000 1      2017.03.28D11:02:03.627790000 ()
-type   | 1      2017.03.28D11:02:03.627790000 0                                    ,`:C:\Users\jasra_000\git\kdb-common/src/type.q
-ns     | 1      2017.03.28D11:02:03.627790000 0                                    ,`:C:\Users\jasra_000\git\kdb-common/src/ns.q
+lib    | loaded loadedTime                    inited initedTime                    forced files
+-------| -------------------------------------------------------------------------------------------------------------------
+require| 1      2023.10.31D17:16:41.432258300 1      2023.10.31D17:16:41.432265500 0      ()
+type   | 1      2023.10.31D17:16:41.435288500 1      2023.10.31D17:16:41.435790400 0      ,`:./src/type.q
+if     | 1      2023.10.31D17:16:41.436077000 1      2023.10.31D17:16:41.436233600 0      ,`:./src/if.q
+...
+ns     | 1      2023.10.31D17:17:09.173115100 1      2023.10.31D17:17:09.173149400 1      ,`:./src/ns.q
+```
+
+## Forced Reload of Libraries
+
+There is also the option to _force_ a reload and re-initialisation of a library via `.require.libForce`. This can be useful in situations where a library has been modified and can be safely reloaded within a process without having to restart it.
+
+The `require` library explicitly logs if a forced reload is performed on an already loaded library and updates the `forced` column in `.require.loadedLibs` to true. 
+
+Notes:
+
+1. Any dependent libraries are _not_ reloaded
+1. If the library is not yet loaded, `.require.libForce` behaves identically to `.require.lib`
+1. If the library is loaded but not yet initialised, `.require.libForce` will call the `*lib*.init` function with `force` set to false
+
+```q
+/ Load 'ns' normally
+q) .require.lib`ns;
+...
+
+/ Now force a reload
+q) .require.libForce`ns;
+2023.10.31 17:23:53.848 INFO  pid-1875 jas 0 Force reloading library [ Library: ns ] [ Already Loaded: yes ] [ Already Initialised: yes ]
+...
+
+q) .require.loadedLibs[`ns]`forced
+1b
 ```
 
 ## Exceptions
@@ -131,8 +163,9 @@ The following exceptions can be thrown when using the Require library:
 * `LibraryInitFailedException` : If a initialisation function exists for the library and it does not execute successfully
   * A back trace will be printed if running kdb+ 3.5 or later
 * `UnknownLibraryException` : If you attempt to initialise a library that has not been loaded by Require
+* `RequireReinitialiseAssertionError`: If a library re-initialisation is attempted, but the re-initialise parameter of `.require.i.init` is false 
 
-### Default Logging 
+## Default Logging 
 
 The Require library provides very basic logging for the `.log.if` interfaces that all libraries within kdb-common use to print information.
 
