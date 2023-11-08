@@ -14,6 +14,22 @@ This functions accept a 'host/port' type target and attempts to connect with var
 
 This function accepts a separate 'host' and 'port' argument and builds the 'host/port' type before calling `.ipc.connect`.
 
+## `.ipc.getHandlesFor`
+
+This function looks for any existing connections for the specified host/port via `hostPortHash` (after normalisation via `.type.ensureHostPortSymbol`) in `.ipc.outbound` and returns the list of handles that match.
+
+### Example
+
+```q
+q) .ipc.connect 12345
+2023.11.08 09:34:56.770 INFO  pid-558 jas 0 Attempting to connect to :unix://12345 (timeout 5000 ms)
+2023.11.08 09:34:56.771 INFO  pid-558 jas 0 Successfully connected to :unix://12345 on handle 4
+4i
+
+q) .ipc.getHandlesFor 12345
+,4i
+```
+
 ## Outbound Connection Tracking
 
 By using the included `.ipc.connect*` and `.ipc.disconnect` functions, all successful connections will be logged in the `.ipc.outbound` table.
@@ -22,15 +38,17 @@ By using the included `.ipc.connect*` and `.ipc.disconnect` functions, all succe
 
 ```q
 q) .ipc.connect 12345
-Attempting to connect to 12345 (timeout 5000 ms)
-Successfully connected to 12345 on handle 480
-480i
+2023.11.08 09:34:56.770 INFO  pid-558 jas 0 Attempting to connect to :unix://12345 (timeout 5000 ms)
+2023.11.08 09:34:56.771 INFO  pid-558 jas 0 Successfully connected to :unix://12345 on handle 4
+4i
 
 q) .ipc.outbound
-handle| targetHostPort connectTime
-------| --------------------------------------------
-480   | ::12345        2017.03.31D10:16:31.440579000
+handle| targetHostPort connectTime                   hostPortHash
+------| ---------------------------------------------------------------------------------------
+4     | :unix://12345  2023.11.08D09:34:56.771135500 0x33b76acd1fad540fd7bf2ed7e5d562b4c1e96f0f
 ```
+
+Note that `targetHostPort` will not match the `hostPort` value that is passed into the function as it can be modified by the function itself. `hostPortHash` is a SHA-1 hash of the parameter, after normalisation via `.type.ensureHostPortSymbol` that can be used for comparison (it's a hash so the password can be included for comparison, but not visible).
 
 ## Inbound Connection Tracking
 
