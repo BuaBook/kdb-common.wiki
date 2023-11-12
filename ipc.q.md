@@ -4,7 +4,7 @@ This library provides connection management and tracking when communicating with
 
 ## `.ipc.connect` / `.ipc.connectWait` / `.ipc.connectWithTimeout`
 
-This functions accept a 'host/port' type target and attempts to connect with varying connection timeouts:
+These functions accept a 'host/port' type target and attempts to connect with varying connection timeouts:
 
 * `.ipc.connect`: Will use a connection timeout of `.ipc.cfg.defaultConnectTimeout` (5 seconds by default)
 * `.ipc.connectWait`: Will wait indefinitely
@@ -13,6 +13,14 @@ This functions accept a 'host/port' type target and attempts to connect with var
 ## `.ipc.connectWithHp`
 
 This function accepts a separate 'host' and 'port' argument and builds the 'host/port' type before calling `.ipc.connect`.
+
+## `.ipc.oneShot` / `.ipc.oneShotWait` / `.ipc.oneShotWithTimeout`
+
+These function accepts a 'host/port' type target and sends the specified query via a one-shot connection:
+
+* `.ipc.oneShot`: Will use a connection timeout of `.ipc.cfg.defaultConnectTimeout` (5 seconds by default)
+* `.ipc.oneShotWait`: Will wait indefinitely to connect
+* `.ipc.oneShotWithTimeout`: Will wait the specified number of milliseconds to connect
 
 ## `.ipc.getHandlesFor`
 
@@ -48,7 +56,9 @@ handle| targetHostPort connectTime                   hostPortHash
 4     | :unix://12345  2023.11.08D09:34:56.771135500 0x33b76acd1fad540fd7bf2ed7e5d562b4c1e96f0f
 ```
 
-Note that `targetHostPort` will not match the `hostPort` value that is passed into the function as it can be modified by the function itself. `hostPortHash` is a SHA-1 hash of the parameter, after normalisation via `.type.ensureHostPortSymbol` that can be used for comparison (it's a hash so the password can be included for comparison, but not visible).
+**Note** that `targetHostPort` will not match the `hostPort` value that is passed into the function as it can be modified by the function itself (by converting localhost connections to UNIX domain sockets and/or obfuscating the password).
+
+ `hostPortHash` is a SHA-1 hash of the parameter, after normalisation via `.type.ensureHostPortSymbol` that can be used for comparison (it's a hash so the password can be included for comparison, but not visible).
 
 ## Inbound Connection Tracking
 
