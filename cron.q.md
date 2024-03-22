@@ -72,7 +72,7 @@ After each job is executed, the result is stored within the `.cron.status` table
 
 Logging can be enabled and disabled by updating the `.cron.cfg.logStatus` boolean as required.
 
-Any jobs that fail to execute will be logged to the console and the "success" column of `.cron.status` will be set to false.
+Any jobs that fail to execute will be logged to the console and the "success" column of `.cron.status` will be set to false. The backtrace of any failed job will be stored in the `result` column of `.cron.status` and can also be logged to the console via the `.cron.cfg.printBacktraceOnFailure` configuration.
 
 ### Cron Error Example
 
