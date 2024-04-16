@@ -43,7 +43,9 @@ q) .require.lib`myLib
 
 ## Command Line Arguments
 
-### `--load-libs`
+### Boot Modes
+
+#### `--load-libs`
 
 This command line argument can be specified to load additional libraries during initialisation. Multiple libraries can be specified by comma-separating them.
 
@@ -61,6 +63,17 @@ lib     | loaded loadedTime                    inited initedTime                
 compress| 1      2021.11.05D15:28:55.892364000 1      2021.11.05D15:28:55.892389000 :/home/jas/git/kdb-common/src/compress.q
 rand    | 1      2021.11.05D15:28:55.892665000 0                                    :/home/jas/git/kdb-common/src/rand.q
 ```
+
+#### `--script`
+
+This command line argument can be specified to load a specific q file (not via 'require'), optionally execute a function specified with `--script-func` and then automatically exit the process.
+
+### `--debug`
+
+Enables the following features:
+
+* Error trap mode 1 (`\e 1`)
+* Stops the process exiting when running with `--script`
 
 ## Useful Objects
 
