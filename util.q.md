@@ -62,17 +62,6 @@ This function returns the number of rows in root namespace tables. Optionally, y
 
 This function empties any root namespace table specified.
 
-## `.util.isDistinct`
-
-This function checks if a list contains only unique elements.
-
-```
-q) .util.isDistinct 1 1 1 2 3 4 5
-0b
-q) .util.isDistinct 1 2 3 4 5
-1b
-```
-
 ## `.util.findAndReplace`
 
 A standard string find and replace function. This function supports multiple "find" and "replace" values as long as there are an equal number of find and replace values.

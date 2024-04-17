@@ -85,6 +85,17 @@ Running system command: "tty --quiet; echo $?"
 0b
 ```
 
+## `.os.getProcessArchitecture`
+
+This function returns the process architecture as either `x86` (32-bit) or `x86_64` (64-bit)
+
+### Example
+
+```q
+q).os.getProcessArchitecture[]
+`x86_64
+```
+
 ## Available Commands
 
 * `mkdir`: Create a directory including any intermediate directories that do not exist
